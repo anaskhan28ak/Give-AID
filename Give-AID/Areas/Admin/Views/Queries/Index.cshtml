@@ -1,0 +1,132 @@
+@{
+    ViewData["Title"] = "Admin Queries Inbox";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md lg:px-xl py-sm lg:py-0 min-h-[64px] lg:h-20 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Queries Inbox</h1>
+        <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+      <div class="flex items-center gap-sm" role="tablist" aria-label="Filter queries by status">
+        <button type="button" role="tab" aria-selected="true" class="px-md py-xs min-h-[40px] rounded-full bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="all">All (4)</button>
+        <button type="button" role="tab" aria-selected="false" class="px-md py-xs min-h-[40px] rounded-full bg-surface-container text-on-surface border border-outline-variant font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="open">Open (2)</button>
+        <button type="button" role="tab" aria-selected="false" class="px-md py-xs min-h-[40px] rounded-full bg-surface-container text-on-surface border border-outline-variant font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="replied">Replied (2)</button>
+      </div>
+    </header>
+
+    <main class="p-md md:p-xl grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+      <!-- Queries Table -->
+      <section class="lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <div class="px-lg py-md border-b border-outline-variant flex items-center justify-between gap-md">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Donor Queries</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data · 4 entries</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container border-b border-outline-variant">
+              <tr>
+                <th class="px-sm py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">ID</th>
+                <th class="px-sm py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Donor</th>
+                <th class="px-sm py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Category</th>
+                <th class="px-sm py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Subject</th>
+                <th class="px-sm py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Date</th>
+                <th class="px-sm py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr data-filter-item data-filter-tags="open" class="bg-primary-container/40">
+                <td class="px-sm py-md font-body text-body-md text-primary tabular-nums" data-design-text-token="body-md">QRY-1042</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Bilal Mahmood</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Donation issue</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Missing receipt</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">09 Dec 2026</td>
+                <td class="px-sm py-md">
+                  <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Open</span>
+                </td>
+              </tr>
+              <tr data-filter-item data-filter-tags="replied">
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">QRY-1041</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Hina Tariq</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">NGO info</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">SECP check</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">08 Dec 2026</td>
+                <td class="px-sm py-md">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Replied</span>
+                </td>
+              </tr>
+              <tr data-filter-item data-filter-tags="open">
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">QRY-1040</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Usman Farooq</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Payment</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">JazzCash error</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">06 Dec 2026</td>
+                <td class="px-sm py-md">
+                  <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Open</span>
+                </td>
+              </tr>
+              <tr data-filter-item data-filter-tags="replied">
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">QRY-1039</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Ayesha Siddiqui</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">General</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Pause pledge</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">04 Dec 2026</td>
+                <td class="px-sm py-md">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Replied</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Selected Query Detail Side Panel -->
+      <aside aria-label="Selected query details" class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm pb-md border-b border-outline-variant">
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">QRY-1042 · Sample data</span>
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Missing receipt</h2>
+          </div>
+          <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Open</span>
+        </div>
+
+        <div class="grid grid-cols-1 gap-sm bg-surface-container-low p-md rounded border border-outline-variant">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Donor</span>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Bilal Mahmood</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Category</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Donation issue</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Email</span>
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">name@@example.com</span>
+          </div>
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Phone</span>
+            <span class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">+92 XX XXXX XXXX</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Message · 09 Dec 2026</span>
+          <p class="font-body text-body-md text-on-surface text-pretty bg-surface-container-low p-md rounded border border-outline-variant" data-design-text-token="body-md">Assalam-o-Alaikum, I made a PKR 15,000 bank transfer for Solar Primary Classrooms yesterday, and I have not received my confirmation receipt by email yet.</p>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="admin-reply" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Admin Reply</label>
+          <textarea id="admin-reply" rows="4" placeholder="Write a response to the donor..." class="w-full px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md"></textarea>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-sm pt-xs">
+          <a href="@Url.Action("Reply", "Queries", new { area = "Admin" })" class="inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+            <span>Send Reply</span>
+          </a>
+          <button type="button" class="inline-flex items-center gap-sm px-md py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">
+            <span>Mark as Replied</span>
+          </button>
+        </div>
+      </aside>
+    </main>

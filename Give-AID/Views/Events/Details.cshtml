@@ -1,0 +1,106 @@
+@{
+    ViewData["Title"] = "Event Detail";
+}
+
+<main class="flex-1 max-w-[1280px] w-full mx-auto px-md md:px-xl py-lg md:py-2xl flex flex-col gap-2xl">
+    <!-- Hero Image Placeholder -->
+    <div class="h-72 rounded-md bg-surface-container border border-outline-variant flex flex-col items-center justify-center gap-sm text-on-surface-variant">
+      <span class="material-symbols-outlined text-[40px] text-primary" aria-hidden="true">event</span>
+      <span class="font-label text-label-lg" data-design-text-token="label-lg">Partner NGO photo</span>
+    </div>
+
+    <!-- Main Detail Grid -->
+    <section class="grid grid-cols-12 gap-xl items-start">
+      <div class="col-span-12 lg:col-span-8 flex flex-col gap-lg">
+        <div class="flex items-center gap-sm">
+          <span class="px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Upcoming Event</span>
+          <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+        </div>
+
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Winter Solar Classroom Fundraiser</h1>
+
+        <!-- Date, Time, Location Block -->
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg grid grid-cols-1 sm:grid-cols-3 gap-md">
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">calendar_today</span>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Date</p>
+              <p class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">18 Dec 2026</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">schedule</span>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Time</p>
+              <p class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">3:00 PM – 6:00 PM</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-sm">
+            <span class="material-symbols-outlined text-primary text-[22px]" aria-hidden="true">location_on</span>
+            <div>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Location</p>
+              <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Arts Council Hall, Karachi</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-sm max-w-prose">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">About This Event</h2>
+          <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+            Join teachers, engineers, and community supporters to raise funds for off-grid solar panels in 12 rural primary schools across Tharparkar. Attendees will view project progress maps and meet the field team.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md pt-sm">
+          <button type="button" class="inline-flex items-center justify-center gap-sm px-md md:px-xl py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+            <span>Register Interest</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event_available</span>
+          </button>
+          <button type="button" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[48px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+            <span>Share</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Organising NGO Card -->
+      <aside class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-sm">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Organising NGO</span>
+          <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+        </div>
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Roshan Taleem Trust</h2>
+        <p class="font-label text-label-sm text-primary" data-design-text-token="label-sm">SECP Reg: SAMPLE-48291</p>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Operating 34 solar-powered primary schools and girls&#39; literacy centers across rural Sindh.
+        </p>
+        <a href="@Url.Action("Index", "Ngos", new { area = "" })" class="inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">View NGO Profile</a>
+      </aside>
+    </section>
+
+    <!-- Related Events -->
+    <section class="flex flex-col gap-md pt-lg border-t border-outline-variant">
+      <div class="flex items-center justify-between gap-sm">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Related Events</h2>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex items-center justify-between gap-md">
+          <div>
+            <p class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">24 Dec 2026 · Peshawar</p>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Free Maternal Health Camp</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Sehat-e-Aam Network</p>
+          </div>
+          <a href="@Url.Action("Details", "Events", new { area = "" })" class="px-md py-sm min-h-[44px] inline-flex items-center rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg shrink-0" data-design-text-token="label-lg">View</a>
+        </article>
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex items-center justify-between gap-md">
+          <div>
+            <p class="font-label text-label-sm text-primary tabular-nums" data-design-text-token="label-sm">05 Jan 2027 · Lahore</p>
+            <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Community Ration Packing Drive</h3>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Dastarkhwan Welfare Society</p>
+          </div>
+          <a href="@Url.Action("Details", "Events", new { area = "" })" class="px-md py-sm min-h-[44px] inline-flex items-center rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg shrink-0" data-design-text-token="label-lg">View</a>
+        </article>
+      </div>
+    </section>
+  </main>

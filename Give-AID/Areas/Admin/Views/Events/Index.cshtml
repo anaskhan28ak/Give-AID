@@ -1,0 +1,97 @@
+@{
+    ViewData["Title"] = "Admin Events List";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md lg:px-xl py-sm lg:py-0 min-h-[64px] lg:h-20 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Events</h1>
+        <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+      <a href="@Url.Action("Create", "Events", new { area = "Admin" })" class="inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span>Add Event</span>
+      </a>
+    </header>
+
+    <main class="p-md md:p-xl flex flex-col gap-lg">
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <div class="px-lg py-md border-b border-outline-variant flex items-center justify-between gap-md">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Scheduled &amp; Past Events</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data · 3 entries</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container border-b border-outline-variant">
+              <tr>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Event Title</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Date</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">City</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Organising NGO</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Status</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Winter Solar Classroom Fundraiser</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">18 Dec 2026</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Karachi</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Roshan Taleem Trust</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Upcoming</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="@Url.Action("Create", "Events", new { area = "Admin" })" aria-label="Edit Winter Solar Classroom Fundraiser" class="w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                    <button type="button" aria-label="Delete Winter Solar Classroom Fundraiser" class="w-9 h-9 rounded border border-outline-variant text-error hover:bg-error-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Free Maternal Health Camp</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">24 Dec 2026</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Peshawar</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Sehat-e-Aam Network</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Upcoming</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="@Url.Action("Create", "Events", new { area = "Admin" })" aria-label="Edit Free Maternal Health Camp" class="w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                    <button type="button" aria-label="Delete Free Maternal Health Camp" class="w-9 h-9 rounded border border-outline-variant text-error hover:bg-error-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Autumn Ration Drive</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">12 Nov 2026</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Lahore</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Dastarkhwan Welfare Society</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Past</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="@Url.Action("Create", "Events", new { area = "Admin" })" aria-label="Edit Autumn Ration Drive" class="w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                    <button type="button" aria-label="Delete Autumn Ration Drive" class="w-9 h-9 rounded border border-outline-variant text-error hover:bg-error-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>

@@ -1,0 +1,132 @@
+@{
+    ViewData["Title"] = "Admin Partners List";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md lg:px-xl py-sm lg:py-0 min-h-[64px] lg:h-20 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Partners</h1>
+        <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+      <a href="@Url.Action("Create", "Partners", new { area = "Admin" })" class="inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span>Add Partner</span>
+      </a>
+    </header>
+
+    <main class="p-md md:p-xl flex flex-col gap-lg">
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <div class="px-lg py-md border-b border-outline-variant flex items-center justify-between gap-md">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Partner Directory</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data · 4 entries</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container border-b border-outline-variant">
+              <tr>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Logo</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Company Name</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Website</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Display Order</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Status</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-md py-md">
+                  <div class="w-10 h-10 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+                  </div>
+                </td>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Lahore Book House</td>
+                <td class="px-md py-md font-body text-body-md text-primary" data-design-text-token="body-md">https://sample-partner-1.example.com</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">1</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="@Url.Action("Create", "Partners", new { area = "Admin" })" aria-label="Edit Lahore Book House" class="w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                    <button type="button" aria-label="Delete Lahore Book House" class="w-9 h-9 rounded border border-outline-variant text-error hover:bg-error-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md">
+                  <div class="w-10 h-10 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_hospital</span>
+                  </div>
+                </td>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Margalla Pharma Group</td>
+                <td class="px-md py-md font-body text-body-md text-primary" data-design-text-token="body-md">https://sample-partner-2.example.com</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">2</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="@Url.Action("Create", "Partners", new { area = "Admin" })" aria-label="Edit Margalla Pharma Group" class="w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                    <button type="button" aria-label="Delete Margalla Pharma Group" class="w-9 h-9 rounded border border-outline-variant text-error hover:bg-error-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md">
+                  <div class="w-10 h-10 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">rice_bowl</span>
+                  </div>
+                </td>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Karachi Crescent Foods</td>
+                <td class="px-md py-md font-body text-body-md text-primary" data-design-text-token="body-md">https://sample-partner-3.example.com</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">3</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="@Url.Action("Create", "Partners", new { area = "Admin" })" aria-label="Edit Karachi Crescent Foods" class="w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                    <button type="button" aria-label="Delete Karachi Crescent Foods" class="w-9 h-9 rounded border border-outline-variant text-error hover:bg-error-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md">
+                  <div class="w-10 h-10 rounded bg-surface-container border border-outline-variant flex items-center justify-center text-primary">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home_work</span>
+                  </div>
+                </td>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Indus Valley Builders</td>
+                <td class="px-md py-md font-body text-body-md text-primary" data-design-text-token="body-md">https://sample-partner-4.example.com</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">4</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Inactive</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="@Url.Action("Create", "Partners", new { area = "Admin" })" aria-label="Edit Indus Valley Builders" class="w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                    <button type="button" aria-label="Delete Indus Valley Builders" class="w-9 h-9 rounded border border-outline-variant text-error hover:bg-error-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>

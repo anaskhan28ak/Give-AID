@@ -1,0 +1,57 @@
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Give-AID</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="@Url.Content("~/lib/assets/js/tailwind-config.js")"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700&amp;family=Noto+Nastaliq+Urdu:wght@@400;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@@100..700,0..1&amp;display=block" rel="stylesheet">
+  <link rel="stylesheet" href="@Url.Content("~/lib/assets/css/site.css")">
+<script>var GA = { adminHome: '@Url.Action("Index", "Dashboard", new { area = "Admin" })' };</script>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col items-center justify-center p-md md:p-xl">
+
+<main class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-lg p-xl flex flex-col gap-lg">
+    <div class="flex flex-col items-center text-center gap-sm">
+      <div class="w-12 h-12 rounded-md bg-primary text-on-primary flex items-center justify-center">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">admin_panel_settings</span>
+      </div>
+      <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Give-AID Admin</h1>
+      <div class="flex items-center gap-sm">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Admin access only</span>
+        <span class="px-sm py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+    </div>
+
+    <!-- Error State Banner -->
+    <div id="admin-login-error" role="alert" class="hidden bg-error-container text-on-error-container border border-error/30 rounded-md px-md py-sm flex items-center gap-sm">
+      <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">error</span>
+      <span class="font-label text-label-lg" data-design-text-token="label-lg">Incorrect email or password</span>
+    </div>
+
+    <form id="admin-login-form" class="flex flex-col gap-md">
+      <div class="flex flex-col gap-xs">
+        <label for="admin-email" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Admin Email</label>
+        <input id="admin-email" type="email" placeholder="admin@@giveaid.pk" required class="w-full min-h-[44px] px-md py-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body text-body-md">
+      </div>
+
+      <div class="flex flex-col gap-xs">
+        <label for="admin-password" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password</label>
+        <input id="admin-password" type="password" placeholder="Enter your password" required class="w-full min-h-[44px] px-md py-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-body text-body-md">
+      </div>
+
+      <button type="submit" class="mt-xs w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+        <span>Sign in as Admin</span>
+      </button>
+    </form>
+  </main>
+  <p class="mt-md font-label text-label-sm text-on-surface-variant"><a href="@Url.Action("Index", "Home", new { area = "" })" class="text-primary hover:underline">Back to Give-AID Public Site</a></p>
+
+  <script src="@Url.Content("~/lib/assets/js/site.js")"></script>
+</body>
+</html>

@@ -1,0 +1,78 @@
+@{
+    ViewData["Title"] = "Admin About Page Edit";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md lg:px-xl py-sm lg:py-0 min-h-[64px] lg:h-20 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Edit About Page</h1>
+        <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+      <a href="@Url.Action("Index", "AboutPages", new { area = "Admin" })" class="inline-flex items-center gap-sm px-md py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Back to About Pages</span>
+      </a>
+    </header>
+
+    <main class="p-md md:p-xl flex flex-col gap-lg max-w-4xl">
+      <!-- Success Toast State -->
+      <div role="status" class="bg-success-container text-on-success-container border border-outline-variant rounded-md px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Page updated. Sample data changes are published.</span>
+        </div>
+        <button type="button" aria-label="Dismiss notification" class="w-8 h-8 rounded inline-flex items-center justify-center text-on-success-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form data-demo-form data-demo-message="About page updated (demo preview)." class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <label for="page-title" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Page Title</label>
+          <input id="page-title" type="text" value="What We Do" class="w-full min-h-[44px] px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md">
+        </div>
+
+        <!-- Rich Text Editor -->
+        <div class="flex flex-col gap-xs">
+          <label for="page-content" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Page Content (Sample data)</label>
+          <div class="border border-outline rounded overflow-hidden">
+            <div role="toolbar" aria-label="Formatting options" class="bg-surface-container px-sm py-xs border-b border-outline-variant flex items-center gap-xs">
+              <button type="button" aria-label="Bold" class="w-9 h-9 rounded hover:bg-surface-container-high inline-flex items-center justify-center text-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_bold</span>
+              </button>
+              <button type="button" aria-label="Italic" class="w-9 h-9 rounded hover:bg-surface-container-high inline-flex items-center justify-center text-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_italic</span>
+              </button>
+              <button type="button" aria-label="Bulleted list" class="w-9 h-9 rounded hover:bg-surface-container-high inline-flex items-center justify-center text-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">format_list_bulleted</span>
+              </button>
+              <button type="button" aria-label="Insert link" class="w-9 h-9 rounded hover:bg-surface-container-high inline-flex items-center justify-center text-on-surface">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+              </button>
+            </div>
+            <textarea id="page-content" rows="7" class="w-full px-md py-sm border-0 bg-surface-container-lowest text-on-surface font-body text-body-md focus:ring-0">Give-AID connects donors with verified NGOs working across education, healthcare, and community welfare. All figures and programme descriptions shown in this preview are sample data.</textarea>
+          </div>
+        </div>
+
+        <!-- Image Upload -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Page Banner Image</span>
+          <div class="border-2 border-dashed border-outline-variant rounded-md bg-surface-container-low p-lg flex flex-col items-center text-center gap-sm">
+            <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">image</span>
+            <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Drag and drop an image here, or browse files</p>
+            <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">JPG or PNG, max 5 MB</p>
+            <button type="button" class="inline-flex items-center gap-sm px-md py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">
+              <span>Choose Image</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-md pt-sm border-t border-outline-variant">
+          <button type="button" class="inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">
+            <span>Cancel</span>
+          </button>
+          <button type="submit" class="inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+            <span>Save Page</span>
+          </button>
+        </div>
+      </form>
+    </main>

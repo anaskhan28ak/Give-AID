@@ -1,0 +1,89 @@
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md md:px-xl h-20 flex items-center justify-between">
+      <div>
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Platform Overview</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Summary across 18 verified NGOs and 6 cause categories</p>
+      </div>
+      <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+    </header>
+
+    <main class="p-md md:p-xl flex flex-col gap-xl">
+      <!-- KPI Row -->
+      <section class="grid grid-cols-1 md:grid-cols-4 gap-lg">
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Donations (MTD)</span>
+          <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">PKR 4.82M</span>
+          <span class="font-label text-label-sm text-success" data-design-text-token="label-sm">Sample data · +14% MoM</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Verified NGOs</span>
+          <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">18</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data · 3 pending</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Monthly Donors</span>
+          <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">1,240</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data · Active</span>
+        </div>
+        <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-xs">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Open Queries</span>
+          <span class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">7</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data · 2.4h avg</span>
+        </div>
+      </section>
+
+      <!-- Recent Donations Table -->
+      <section class="flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-sm">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent Verified Donations</h2>
+            <span class="px-sm py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+          </div>
+          <a href="@Url.Action("Index", "Donations", new { area = "Admin" })" class="font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">View all transactions</a>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-container-low border-b border-outline-variant">
+                <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-variant uppercase">Receipt ID</th>
+                <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-variant uppercase">Donor</th>
+                <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-variant uppercase">NGO &amp; Cause</th>
+                <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-variant uppercase">Method</th>
+                <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-variant uppercase text-right">Amount</th>
+                <th scope="col" class="px-md py-sm font-label text-label-sm text-on-surface-variant uppercase">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums">#GA-9042</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface">Donor A</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface">Roshan Taleem Trust · Zakat</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant">Card (Visa, Mastercard)</td>
+                <td class="px-md py-md font-label text-label-lg text-on-surface text-right tabular-nums">Rs 2,500</td>
+                <td class="px-md py-md"><span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span></td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums">#GA-9041</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface">Donor B</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface">Sehat-e-Aam Network · Health</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant">JazzCash</td>
+                <td class="px-md py-md font-label text-label-lg text-on-surface text-right tabular-nums">Rs 10,000</td>
+                <td class="px-md py-md"><span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm">Completed</span></td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums">#GA-9040</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface">Anonymous Donor</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface">Dastarkhwan Society · Sadqah</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant">Bank Transfer</td>
+                <td class="px-md py-md font-label text-label-lg text-on-surface text-right tabular-nums">Rs 5,000</td>
+                <td class="px-md py-md"><span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Pending</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>

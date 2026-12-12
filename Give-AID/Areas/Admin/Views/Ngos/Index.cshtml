@@ -1,0 +1,111 @@
+@{
+    ViewData["Title"] = "Admin NGOs List";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md lg:px-xl py-sm lg:py-0 min-h-[64px] lg:h-20 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">NGOs</h1>
+        <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+      <a href="@Url.Action("Create", "Ngos", new { area = "Admin" })" class="inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+        <span>Add NGO</span>
+      </a>
+    </header>
+
+    <main class="p-md md:p-xl flex flex-col gap-lg">
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <div class="px-lg py-md border-b border-outline-variant flex items-center justify-between gap-md">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Registered Welfare NGOs</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data · 4 entries</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container border-b border-outline-variant">
+              <tr>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">NGO Name</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SECP Registration</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">City</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Verification Status</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Actions</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Roshan Taleem Trust</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">SECP Reg: SAMPLE-48291</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Karachi</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="@Url.Action("Create", "Ngos", new { area = "Admin" })" aria-label="Edit Roshan Taleem Trust" class="w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                    <button type="button" aria-label="Delete Roshan Taleem Trust" class="w-9 h-9 rounded border border-outline-variant text-error hover:bg-error-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Sehat-e-Aam Network</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">SECP Reg: SAMPLE-51903</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Peshawar</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="@Url.Action("Create", "Ngos", new { area = "Admin" })" aria-label="Edit Sehat-e-Aam Network" class="w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                    <button type="button" aria-label="Delete Sehat-e-Aam Network" class="w-9 h-9 rounded border border-outline-variant text-error hover:bg-error-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Dastarkhwan Welfare Society</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">SECP Reg: SAMPLE-7714</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Lahore</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="@Url.Action("Create", "Ngos", new { area = "Admin" })" aria-label="Edit Dastarkhwan Welfare Society" class="w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                    <button type="button" aria-label="Delete Dastarkhwan Welfare Society" class="w-9 h-9 rounded border border-outline-variant text-error hover:bg-error-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Bolan Relief Initiative</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">SECP Reg: SAMPLE-0092</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Quetta</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <div class="inline-flex items-center gap-xs">
+                    <a href="@Url.Action("Create", "Ngos", new { area = "Admin" })" aria-label="Edit Bolan Relief Initiative" class="w-9 h-9 rounded border border-outline-variant text-on-surface hover:bg-surface-container-low inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+                    </a>
+                    <button type="button" aria-label="Delete Bolan Relief Initiative" class="w-9 h-9 rounded border border-outline-variant text-error hover:bg-error-container inline-flex items-center justify-center">
+                      <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>

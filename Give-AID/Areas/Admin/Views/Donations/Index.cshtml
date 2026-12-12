@@ -1,0 +1,131 @@
+@{
+    ViewData["Title"] = "Admin Donations Report";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md lg:px-xl py-sm lg:py-0 min-h-[64px] lg:h-20 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Donations Report</h1>
+        <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+      <button type="button" class="inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+        <span>Export CSV</span>
+      </button>
+    </header>
+
+    <main class="p-md md:p-xl flex flex-col gap-lg">
+      <!-- Date Range Filter -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-wrap items-end justify-between gap-md">
+        <div class="flex flex-wrap items-end gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="date-from" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">From Date</label>
+            <input id="date-from" type="date" value="2026-12-01" class="min-h-[44px] px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md tabular-nums">
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="date-to" class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">To Date</label>
+            <input id="date-to" type="date" value="2026-12-09" class="min-h-[44px] px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md tabular-nums">
+          </div>
+          <button type="button" class="inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+            <span>Apply Filter</span>
+          </button>
+        </div>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </section>
+
+      <!-- Summary Cards -->
+      <section class="grid grid-cols-1 md:grid-cols-3 gap-md items-stretch">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm h-full">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Total Amount</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+          </div>
+          <p class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">PKR 1,485,000</p>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm h-full">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Number of Donations</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+          </div>
+          <p class="font-headline text-headline-lg text-on-surface tabular-nums" data-design-text-token="headline-lg">142</p>
+        </article>
+
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col justify-between gap-sm h-full">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Pending Slips</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+          </div>
+          <p class="font-headline text-headline-lg text-warning tabular-nums" data-design-text-token="headline-lg">7</p>
+        </article>
+      </section>
+
+      <!-- Donations Table -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <div class="px-lg py-md border-b border-outline-variant flex items-center justify-between gap-md">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Recent Donations</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data · 4 entries</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container border-b border-outline-variant">
+              <tr>
+                <th class="px-sm py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Receipt ID</th>
+                <th class="px-sm py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Donor</th>
+                <th class="px-sm py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">NGO</th>
+                <th class="px-sm py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Cause</th>
+                <th class="px-sm py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Method</th>
+                <th class="px-sm py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Amount</th>
+                <th class="px-sm py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Status</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">GA-2026-0841</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Zainab Raza</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Roshan Taleem Trust</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Education</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Card (Visa)</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">PKR 25,000</td>
+                <td class="px-sm py-md">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">GA-2026-0840</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Hamza Qureshi</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Sehat-e-Aam Network</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Health Care</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">JazzCash</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">PKR 10,000</td>
+                <td class="px-sm py-md">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">GA-2026-0839</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Bilal Mahmood</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Roshan Taleem Trust</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Education</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Bank Transfer</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">PKR 15,000</td>
+                <td class="px-sm py-md">
+                  <span class="px-sm py-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Pending</span>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">GA-2026-0838</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Mariam Khan</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Dastarkhwan Welfare Society</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Food &amp; Rations</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Easypaisa</td>
+                <td class="px-sm py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">PKR 7,500</td>
+                <td class="px-sm py-md">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>

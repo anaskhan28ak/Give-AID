@@ -1,0 +1,57 @@
+@{
+    ViewData["Title"] = "Admin Partner Form";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md lg:px-xl py-sm lg:py-0 min-h-[64px] lg:h-20 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Add / Edit Partner</h1>
+        <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+      <a href="@Url.Action("Index", "Partners", new { area = "Admin" })" class="px-md py-sm min-h-[44px] inline-flex items-center rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">Back to Partners</a>
+    </header>
+
+    <main class="p-md md:p-xl max-w-[900px]">
+      <form data-demo-form data-demo-message="Partner saved (demo preview)." class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-lg" novalidate>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Company Name</span>
+            <input type="text" placeholder="Enter partner name" value="Lahore Book House" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          </label>
+
+          <!-- Website URL with Validation Error State -->
+          <div class="flex flex-col gap-xs">
+            <label for="partner-website" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Website URL</label>
+            <input id="partner-website" type="url" aria-invalid="true" aria-describedby="partner-website-error" placeholder="https://example.com" value="lahore-books" class="w-full rounded border-2 border-error bg-error-container px-md py-sm min-h-[44px] text-body-md text-on-surface">
+            <p id="partner-website-error" class="flex items-center gap-xs font-label text-label-sm text-error" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">error</span>
+              <span>Enter a valid URL starting with https://</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Logo Upload Area -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Partner Logo</span>
+          <div class="border-2 border-dashed border-outline-variant rounded-md bg-surface-container-low p-lg flex flex-col items-center justify-center text-center gap-xs">
+            <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">cloud_upload</span>
+            <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Click to upload or drag and drop</p>
+            <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">JPG or PNG only · Max file size 2 MB</p>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Description</span>
+          <textarea rows="3" placeholder="Short description of partner contribution..." class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface">Provides Urdu and English school textbooks and stationery kits for Roshan Taleem Trust classrooms.</textarea>
+        </label>
+
+        <label class="flex flex-col gap-xs max-w-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Display Order</span>
+          <input type="number" value="1" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface tabular-nums">
+        </label>
+
+        <div class="flex items-center justify-end gap-md pt-md border-t border-outline-variant">
+          <a href="@Url.Action("Index", "Partners", new { area = "Admin" })" class="px-lg py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">Cancel</a>
+          <button type="submit" class="px-md md:px-xl py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">Save</button>
+        </div>
+      </form>
+    </main>

@@ -1,0 +1,48 @@
+@{
+    ViewData["Title"] = "Login";
+}
+
+<main class="flex-1 max-w-[1280px] w-full mx-auto px-md md:px-xl py-lg md:py-2xl flex items-center justify-center">
+    <section class="w-full max-w-md bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between gap-sm">
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Sign In</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Access your donor dashboard and history.</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant shrink-0" data-design-text-token="label-sm">Sample data</span>
+      </div>
+
+      <!-- Login / Register Tabs -->
+      <div role="tablist" aria-label="Account mode" class="grid grid-cols-2 gap-xs bg-surface-container p-xs rounded">
+        <button role="tab" aria-selected="true" type="button" class="px-md py-sm min-h-[44px] rounded bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Login</button>
+        <a role="tab" aria-selected="false" href="@Url.Action("Register", "Account", new { area = "" })" class="inline-flex items-center justify-center px-md py-sm min-h-[44px] rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">Register</a>
+      </div>
+
+            <div id="login-error-alert" role="alert" class="hidden rounded bg-error-container text-on-error-container border border-error p-md flex items-start gap-sm">
+        <span class="material-symbols-outlined text-[18px] shrink-0 mt-0.5" aria-hidden="true">error</span>
+        <p class="font-body text-body-md">Invalid email or password. Please enter your credentials (min 4 characters in demo).</p>
+      </div>
+      <form id="donor-login-form" class="flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email Address</span>
+          <input type="email" placeholder="name@@example.com" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+        </label>
+
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between">
+            <label for="login-password" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password</label>
+            <a href="@Url.Action("Help", "Home", new { area = "" })" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">Forgot password?</a>
+          </div>
+          <input id="login-password" type="password" placeholder="Enter your password" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+        </div>
+
+        <button type="submit" class="w-full px-md md:px-xl py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+          Sign In
+        </button>
+
+        <p class="font-label text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">
+          Sample data · Placeholder credentials only
+        </p>
+      </form>
+    </section>
+  </main>

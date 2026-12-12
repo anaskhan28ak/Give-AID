@@ -1,0 +1,92 @@
+@{
+    ViewData["Title"] = "Have a Question?";
+}
+
+<main class="flex-1 max-w-[1280px] w-full mx-auto px-md md:px-xl py-lg md:py-2xl grid grid-cols-12 gap-xl items-start">
+    <!-- Left 8 cols: Query Form -->
+    <section class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between gap-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Have a question?</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Send a query to our donor support team. We respond within 24 hours.</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm shrink-0" data-design-text-token="label-sm">Sample data</span>
+      </div>
+
+      <form data-demo-form data-demo-message="Query submitted! Track replies in My Queries." class="flex flex-col gap-lg" novalidate>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Full Name</span>
+            <input type="text" placeholder="Enter your full name" value="Ayesha Tariq" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          </label>
+
+          <!-- Email with Validation Error -->
+          <div class="flex flex-col gap-xs">
+            <label for="query-email-desktop" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email Address</label>
+            <input id="query-email-desktop" type="email" aria-invalid="true" aria-describedby="query-email-desktop-error" placeholder="name@@example.com" value="ayesha@@" class="w-full rounded border-2 border-error bg-error-container px-md py-sm min-h-[44px] text-body-md text-on-surface">
+            <p id="query-email-desktop-error" class="flex items-center gap-xs font-label text-label-sm text-error" data-design-text-token="label-sm">
+              <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">error</span>
+              <span>Enter a valid email address (e.g. name@@example.com).</span>
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Category</span>
+            <select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+              <option selected>Donation issue</option>
+              <option>NGO information</option>
+              <option>Payment problem</option>
+              <option>General</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Subject</span>
+            <input type="text" placeholder="Brief summary of your question" value="Receipt for Roshan Taleem Trust donation" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          </label>
+        </div>
+
+        <!-- Message with Empty Validation Error & Character Counter -->
+        <div class="flex flex-col gap-xs">
+          <div class="flex items-center justify-between gap-sm">
+            <label for="query-message-desktop" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Message</label>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">0 / 500</span>
+          </div>
+          <textarea id="query-message-desktop" rows="4" aria-invalid="true" aria-describedby="query-message-desktop-error" placeholder="Describe your question or issue..." class="w-full rounded border-2 border-error bg-error-container px-md py-sm text-body-md text-on-surface"></textarea>
+          <p id="query-message-desktop-error" class="flex items-center gap-xs font-label text-label-sm text-error" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[16px] shrink-0" aria-hidden="true">error</span>
+            <span>Message cannot be empty. Please describe your question.</span>
+          </p>
+        </div>
+
+        <div class="flex items-center justify-end gap-md pt-sm border-t border-outline-variant">
+          <button type="button" class="px-lg py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">Clear Form</button>
+          <button type="submit" class="inline-flex items-center justify-center gap-sm px-md md:px-xl py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+            <span>Submit Query</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Right 4 cols: Support Info -->
+    <aside class="col-span-12 lg:col-span-4 flex flex-col gap-lg">
+      <div class="bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
+        <div class="flex items-center justify-between gap-sm">
+          <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Support Channels</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Email: name@@example.com
+        </p>
+        <p class="font-body text-body-md text-on-surface-variant tabular-nums" data-design-text-token="body-md">
+          Helpline: +92 XX XXXX XXXX
+        </p>
+        <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">
+          Mon–Sat · 9:00 AM – 6:00 PM PKT
+        </p>
+      </div>
+    </aside>
+  </main>

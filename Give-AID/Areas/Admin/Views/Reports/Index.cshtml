@@ -1,0 +1,113 @@
+@{
+    ViewData["Title"] = "Admin Reports";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md lg:px-xl py-sm lg:py-0 min-h-[64px] lg:h-20 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Reports</h1>
+        <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+      <button type="button" class="inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+        <span>Download Report</span>
+      </button>
+    </header>
+
+    <main class="p-md md:p-xl flex flex-col gap-lg">
+      <!-- Report Type Selector -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+        <div class="flex items-center justify-between gap-md">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Select Report Type</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md items-stretch">
+          <button type="button" aria-pressed="true" class="p-md rounded-md border-2 border-primary bg-primary-container text-left flex items-center justify-between gap-sm h-full">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-primary-container" data-design-text-token="title-md">Donations by cause</span>
+              <span class="font-body text-body-md text-on-primary-container" data-design-text-token="body-md">Totals grouped by welfare cause</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">check_circle</span>
+          </button>
+
+          <button type="button" aria-pressed="false" class="p-md rounded-md border border-outline-variant bg-surface-container-low hover:bg-surface-container text-left flex items-center justify-between gap-sm h-full">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Donations by NGO</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Distribution across verified NGOs</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">corporate_fare</span>
+          </button>
+
+          <button type="button" aria-pressed="false" class="p-md rounded-md border border-outline-variant bg-surface-container-low hover:bg-surface-container text-left flex items-center justify-between gap-sm h-full">
+            <div class="flex flex-col gap-xs">
+              <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Monthly summary</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Month-by-month volume overview</span>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">calendar_month</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Chart Placeholder Area -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-lg">
+        <div class="flex flex-wrap items-center justify-between gap-md pb-md border-b border-outline-variant">
+          <div class="flex flex-col gap-xs">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Donations by Cause</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Chart placeholder · Sample data for Dec 2026</p>
+          </div>
+          <button type="button" class="inline-flex items-center gap-sm px-md py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+            <span>Download CSV</span>
+          </button>
+        </div>
+
+        <div class="bg-surface-container-low border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Chart Placeholder (Sample data)</span>
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Total: PKR 1,485,000</span>
+          </div>
+
+          <div class="flex flex-col gap-md">
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Education</span>
+                <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">PKR 620,000 (42%)</span>
+              </div>
+              <div class="w-full h-4 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-4 rounded-full bg-primary w-5/12"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Health Care</span>
+                <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">PKR 445,000 (30%)</span>
+              </div>
+              <div class="w-full h-4 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-4 rounded-full bg-accent w-4/12"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Food &amp; Rations</span>
+                <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">PKR 270,000 (18%)</span>
+              </div>
+              <div class="w-full h-4 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-4 rounded-full bg-primary w-2/12"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Special Children</span>
+                <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">PKR 150,000 (10%)</span>
+              </div>
+              <div class="w-full h-4 rounded-full bg-surface-container overflow-hidden">
+                <div class="h-4 rounded-full bg-accent w-1/12"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>

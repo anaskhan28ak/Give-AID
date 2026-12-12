@@ -1,0 +1,21 @@
+@{
+    ViewData["Title"] = "404 Page Not Found";
+}
+
+<main class="flex-1 max-w-[760px] w-full mx-auto px-md md:px-xl py-lg md:py-2xl flex items-center justify-center">
+    <div class="w-full">
+<section class="bg-surface-container-lowest border border-outline-variant rounded-md p-xl flex flex-col justify-between gap-lg">
+        <div class="flex flex-col gap-md">
+          <span class="font-display text-display-lg text-primary tabular-nums" data-design-text-token="display-lg">404</span>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Page Not Found</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            The campaign or NGO page you are looking for may have been moved or completed. Return home or browse verified NGOs.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-sm">
+          <a href="@Url.Action("Index", "Home", new { area = "" })" class="inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">Go to Home</a>
+          <a href="@Url.Action("Index", "Ngos", new { area = "" })" class="inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">Browse NGOs</a>
+        </div>
+      </section>
+    </div>
+  </main>

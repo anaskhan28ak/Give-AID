@@ -1,0 +1,71 @@
+@{
+    ViewData["Title"] = "Register";
+}
+
+<main class="flex-1 max-w-[1280px] w-full mx-auto px-md md:px-xl py-xl flex items-center justify-center">
+    <section class="w-full max-w-2xl bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between gap-md">
+        <div>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Donor Account</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Register to track your donations across verified Pakistani NGOs.</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant shrink-0" data-design-text-token="label-sm">Sample data</span>
+      </div>
+
+      <!-- Login / Register Tabs -->
+      <div role="tablist" aria-label="Account mode" class="grid grid-cols-2 gap-xs bg-surface-container p-xs rounded">
+        <a role="tab" aria-selected="false" href="@Url.Action("Login", "Account", new { area = "" })" class="inline-flex items-center justify-center px-md py-sm min-h-[44px] rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">Login</a>
+        <button role="tab" aria-selected="true" type="button" class="px-md py-sm min-h-[44px] rounded bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Register</button>
+      </div>
+
+      <form id="donor-register-form" class="grid grid-cols-1 md:grid-cols-2 gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Full Name</span>
+          <input type="text" placeholder="Enter full name" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email Address</span>
+          <input type="email" placeholder="name@@example.com" required class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          <span id="reg-email-error" class="hidden font-label text-label-sm text-error flex items-center gap-xs" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+            <span>Enter a valid email such as name@@example.com.</span>
+          </span>
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Phone Number</span>
+          <input type="tel" placeholder="+92 XX XXXX XXXX" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface tabular-nums">
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Format: +92 XX XXXX XXXX</span>
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">City</span>
+          <input type="text" placeholder="Karachi, Lahore, Islamabad..." class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password</span>
+          <input type="password" placeholder="Minimum 8 characters" required class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          <span id="reg-pass-error" class="hidden font-label text-label-sm text-error flex items-center gap-xs" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+            <span>Password must be at least 8 characters.</span>
+          </span>
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Confirm Password</span>
+          <input type="password" placeholder="Re-enter password" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+        </label>
+
+        <div class="md:col-span-2 pt-xs flex flex-col gap-sm">
+          <button type="submit" class="w-full px-md md:px-xl py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+            Create Account
+          </button>
+          <p class="font-label text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">
+            Sample data · For demo purposes only
+          </p>
+        </div>
+      </form>
+    </section>
+  </main>

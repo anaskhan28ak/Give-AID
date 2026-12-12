@@ -1,0 +1,55 @@
+@{
+    ViewData["Title"] = "About Sub-page Template";
+}
+
+<main class="flex-1 max-w-[1280px] w-full mx-auto px-md md:px-xl py-lg md:py-2xl grid grid-cols-12 gap-xl items-start">
+    <!-- Left Sidebar (3 cols): 7 Sub-page Links -->
+    <aside class="col-span-12 lg:col-span-3 bg-surface-container-lowest border border-outline-variant rounded-md p-md">
+      <nav aria-label="About sub-pages" class="flex flex-col gap-xs">
+        <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=what-we-do" data-about-tab="what-we-do" class="px-md py-sm min-h-[44px] flex items-center rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">What We Do</a>
+        <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=our-mission" data-about-tab="our-mission" aria-current="page" class="px-md py-sm min-h-[44px] flex items-center rounded bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Our Mission</a>
+        <a href="@Url.Action("About", "Home", new { area = "" })" data-about-tab="our-team" class="px-md py-sm min-h-[44px] flex items-center rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">Our Team</a>
+        <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=career" data-about-tab="career" class="px-md py-sm min-h-[44px] flex items-center rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">Career With Us</a>
+        <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=achievements" data-about-tab="achievements" class="px-md py-sm min-h-[44px] flex items-center rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">Our Achievements</a>
+        <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=supporters" data-about-tab="supporters" class="px-md py-sm min-h-[44px] flex items-center rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">Our Supporters</a>
+        <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=read-about-us" data-about-tab="read-about-us" class="px-md py-sm min-h-[44px] flex items-center rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">Read About Us</a>
+      </nav>
+    </aside>
+
+    <!-- Right Content (9 cols) -->
+    <article class="col-span-12 lg:col-span-9 bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between gap-sm">
+        <span class="font-label text-label-sm text-primary" data-design-text-token="label-sm"><span id="about-section-crumb">About Give-AID / Our Mission</span></span>
+        <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+      </div>
+
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg" id="about-section-title">Our Mission</h1>
+
+      <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg" id="about-section-subtitle">Making Welfare Giving Transparent Across Pakistan</h2>
+
+      <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+        <span id="about-section-p1">Our mission is to remove friction and uncertainty from charitable giving by listing verified Pakistani welfare organizations in a single, accessible directory. Donors can compare causes, verify registration numbers, and track their contributions.</span>
+      </p>
+
+      <div class="h-56 rounded-md bg-surface-container border border-outline-variant flex flex-col items-center justify-center gap-xs text-on-surface-variant">
+        <span class="material-symbols-outlined text-[36px] text-primary" aria-hidden="true">photo_camera</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Partner NGO photo</span>
+      </div>
+
+      <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+        <span id="about-section-p2">Every listed NGO agrees to annual financial disclosure and clear reporting on how Zakat, Sadqah, and general donations are used in Education, Food, Health, and Shelter programmes.</span>
+      </p>
+
+      <!-- Call-to-action Box -->
+      <section class="bg-surface-container border border-outline-variant rounded-md p-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Support a Verified Cause Today</h3>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Choose an audited NGO and complete your donation in three simple steps.</p>
+        </div>
+        <a href="@Url.Action("Donate", "Donation", new { area = "" })" class="inline-flex items-center justify-center gap-sm px-md md:px-xl py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+          <span>Donate Now</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+    </article>
+  </main>

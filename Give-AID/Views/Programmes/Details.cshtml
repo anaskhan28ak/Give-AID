@@ -1,0 +1,67 @@
+@{
+    ViewData["Title"] = "Programme Detail";
+}
+
+<main class="flex-1 max-w-[1280px] w-full mx-auto px-md md:px-xl py-lg md:py-2xl grid grid-cols-12 gap-xl items-start">
+    <!-- Left 8 cols: Programme Details -->
+    <section class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-lg">
+      <div class="flex items-center justify-between gap-md">
+        <span class="px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Education</span>
+        <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+      </div>
+
+      <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Solar Primary Classrooms</h1>
+
+      <div class="flex flex-wrap items-center gap-lg text-on-surface-variant">
+        <span class="inline-flex items-center gap-xs font-label text-label-lg tabular-nums" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">calendar_today</span>
+          <span>Start Date: 15 Jan 2027</span>
+        </span>
+        <span class="inline-flex items-center gap-xs font-label text-label-lg" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">location_on</span>
+          <span>Tharparkar &amp; Badin, Sindh</span>
+        </span>
+      </div>
+
+      <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+        This programme equips 34 rural primary schools with solar power systems, ceiling fans, LED classroom lighting, and bilingual Urdu/English learning kits so students can study comfortably year-round.
+      </p>
+
+      <!-- Saved "I'm Interested" Confirmation State -->
+      <div role="status" class="bg-success-container text-on-success-container border border-success rounded-md p-md flex items-start gap-sm">
+        <span class="material-symbols-outlined text-[20px] text-success shrink-0 mt-0.5" aria-hidden="true">check_circle</span>
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Interest saved (Sample state)</span>
+          <p class="font-body text-body-md" data-design-text-token="body-md">
+            You will receive programme updates and volunteer calls at name@@example.com.
+          </p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-wrap items-center gap-md pt-sm border-t border-outline-variant">
+        <button type="button" disabled aria-disabled="true" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[48px] rounded bg-surface-container text-on-surface-variant border border-outline-variant cursor-not-allowed font-label text-label-lg" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span>Interested</span>
+        </button>
+        <a href="@Url.Action("Index", "Ngos", new { area = "" })" class="inline-flex items-center justify-center gap-sm px-md md:px-xl py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+          <span>Donate to this programme</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Right 4 cols: Linked NGO -->
+    <aside class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-sm">
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Linked NGO</span>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+      <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Roshan Taleem Trust</h2>
+      <p class="font-label text-label-sm text-primary" data-design-text-token="label-sm">SECP Reg: SAMPLE-48291</p>
+      <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+        Operating 34 solar-powered primary schools and girls&#39; literacy centers across rural Sindh.
+      </p>
+      <a href="@Url.Action("Index", "Ngos", new { area = "" })" class="inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">View NGO Profile</a>
+    </aside>
+  </main>

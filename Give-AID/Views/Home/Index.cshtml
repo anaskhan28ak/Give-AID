@@ -1,0 +1,241 @@
+@{
+    ViewData["Title"] = "Trusted Welfare Donations in Pakistan";
+}
+
+<main class="flex-1">
+    <!-- Hero Section + Quick 3-Step Donation Widget -->
+    <section class="max-w-[1280px] mx-auto px-md md:px-xl py-lg md:py-2xl grid grid-cols-12 gap-xl items-center">
+      <div class="col-span-12 lg:col-span-7 flex flex-col gap-lg">
+        <div class="inline-flex items-center gap-xs px-md py-xs rounded-full bg-accent-container text-on-accent-container w-fit">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">18 Verified Pakistani NGOs · Sample data</span>
+        </div>
+
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          One trusted place to support verified welfare across Pakistan.
+        </h1>
+
+        <p class="font-urdu text-urdu-headline text-primary" dir="rtl" data-design-text-token="urdu-headline">
+          آپ کا عطیہ، مستحق خاندانوں کی امید
+        </p>
+
+        <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+          Choose a cause—Education, Food, Health, Shelter, Zakat, or Sadqah—and donate directly to registered organizations.
+        </p>
+
+        <div class="rounded-md border border-outline-variant bg-accent-container/40 px-lg py-md flex items-center gap-md">
+          <div class="w-10 h-10 rounded-full bg-surface-container-lowest border border-outline-variant text-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Verified Pakistani welfare partners · Transparent reporting (Sample data)
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick 3-Step Donate Card -->
+      <div id="quick-donate" class="col-span-12 lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-lg">
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Quick Donate</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Step 1 of 3: Select cause and PKR amount</p>
+        </div>
+
+        <!-- Stepper -->
+        <div class="grid grid-cols-3 gap-xs bg-surface-container p-xs rounded">
+          <div class="px-sm py-xs rounded bg-primary text-on-primary text-center font-label text-label-sm" data-design-text-token="label-sm">1. Amount</div>
+          <div class="px-sm py-xs rounded text-on-surface-variant text-center font-label text-label-sm" data-design-text-token="label-sm">2. Details</div>
+          <div class="px-sm py-xs rounded text-on-surface-variant text-center font-label text-label-sm" data-design-text-token="label-sm">3. Payment</div>
+        </div>
+
+        <!-- Cause Tabs -->
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Donation Category</span>
+          <div role="tablist" aria-label="Donation categories" class="grid grid-cols-3 gap-xs">
+            <button role="tab" aria-selected="true" type="button" class="px-sm py-sm rounded bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm">Zakat</button>
+            <button role="tab" aria-selected="false" type="button" class="px-sm py-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-sm" data-design-text-token="label-sm">Sadqah</button>
+            <button role="tab" aria-selected="false" type="button" class="px-sm py-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-sm" data-design-text-token="label-sm">Education</button>
+            <button role="tab" aria-selected="false" type="button" class="px-sm py-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-sm" data-design-text-token="label-sm">Food</button>
+            <button role="tab" aria-selected="false" type="button" class="px-sm py-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-sm" data-design-text-token="label-sm">Health</button>
+            <button role="tab" aria-selected="false" type="button" class="px-sm py-sm rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-sm" data-design-text-token="label-sm">Shelter</button>
+          </div>
+        </div>
+
+        <!-- Preset Amount Chips -->
+        <div class="flex flex-col gap-sm">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Select Amount (PKR)</span>
+          <div data-home-cause-filters class="flex flex-wrap gap-sm">
+            <button type="button" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="px-md py-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low tabular-nums font-label text-label-lg" data-design-text-token="label-lg">Rs 1,000</button>
+            <button type="button" data-component-id="chip-action" data-component-type="chip" data-component-variant="filter" aria-pressed="true" class="px-md py-sm rounded-full bg-primary text-on-primary tabular-nums font-label text-label-lg" data-design-text-token="label-lg">Rs 2,500</button>
+            <button type="button" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="px-md py-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low tabular-nums font-label text-label-lg" data-design-text-token="label-lg">Rs 5,000</button>
+            <button type="button" data-component-id="chip-filter-unselected" data-component-type="chip" data-component-variant="filter" aria-pressed="false" class="px-md py-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low tabular-nums font-label text-label-lg" data-design-text-token="label-lg">Rs 10,000</button>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Or enter custom amount (PKR)</span>
+          <input type="number" placeholder="Enter amount e.g. 2500" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface tabular-nums">
+        </label>
+
+        <button type="button" data-quick-donate-submit data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Continue to Donor Details</span>
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </button>
+
+        <p class="font-label text-label-sm text-on-surface-variant text-center" data-design-text-token="label-sm">
+          Instant receipt · Card (Visa, Mastercard), JazzCash, Easypaisa &amp; Bank Transfer
+        </p>
+      </div>
+    </section>
+
+    <!-- NGO Search Bar below Hero -->
+    <section aria-label="Search verified NGOs" class="max-w-[1280px] mx-auto px-md md:px-xl pb-xl">
+      <form data-home-ngo-search class="bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-col sm:flex-row items-stretch sm:items-center gap-md">
+        <div class="relative flex-1">
+          <span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input type="search" aria-label="Search verified NGOs by name, city, or cause" placeholder="Search verified NGOs by name, city, or cause..." class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-md py-sm min-h-[44px] text-body-md text-on-surface">
+        </div>
+        <button type="submit" class="px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0" data-design-text-token="label-lg">Search NGOs</button>
+      </form>
+    </section>
+
+    <!-- Trust Metrics Strip -->
+    <section class="bg-surface-container border-y border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-md md:px-xl py-xl flex flex-col gap-md">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-on-surface-variant uppercase" data-design-text-token="label-sm">Platform Overview</span>
+          <span class="px-sm py-xs rounded-full bg-surface-container-lowest border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-lg">
+          <div class="flex flex-col gap-xs">
+            <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">PKR 48.2M</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Disbursed (Sample data)</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">18 NGOs</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Verified NGOs (Sample data)</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">14,920</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Donors (Sample data)</span>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <span class="font-headline text-headline-lg text-primary tabular-nums" data-design-text-token="headline-lg">6 Causes</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Active Categories (Sample data)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Active Causes with Progress Bars -->
+    <section class="max-w-[1280px] mx-auto px-md md:px-xl py-lg md:py-2xl flex flex-col gap-xl">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
+        <div class="flex flex-col gap-xs">
+          <h2 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Active Causes</h2>
+          <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+            Support transparent campaigns with verified funding goals.
+          </p>
+        </div>
+        <div data-home-cause-filters class="flex flex-wrap gap-sm">
+          <button type="button" class="px-md py-xs rounded-full bg-primary text-on-primary font-label text-label-sm" data-design-text-token="label-sm" data-cause-filter="all">All Causes</button>
+          <button type="button" class="px-md py-xs rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-sm" data-design-text-token="label-sm" data-cause-filter="Education">Education</button>
+          <button type="button" class="px-md py-xs rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-sm" data-design-text-token="label-sm" data-cause-filter="Health">Health</button>
+          <button type="button" class="px-md py-xs rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-sm" data-design-text-token="label-sm" data-cause-filter="Food">Food</button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-lg items-stretch">
+        <!-- Cause 1 -->
+        <article data-cause-card data-cause-category="Education" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+          <div>
+            <figure class="w-full h-48 bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center gap-xs">
+              <span class="material-symbols-outlined text-[32px] text-on-surface-variant" aria-hidden="true">photo_camera</span>
+              <figcaption class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Partner NGO photo</figcaption>
+            </figure>
+            <div class="p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Education</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Roshan Taleem Trust</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Solar Classrooms for Tharparkar</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Equipping 12 primary community schools with solar fans, desks, and Urdu-English books.</p>
+            </div>
+          </div>
+          <div class="p-lg pt-0 flex flex-col gap-sm">
+            <div class="flex items-center justify-between tabular-nums">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Rs 640,000 raised</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Goal: Rs 1,000,000</span>
+            </div>
+            <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden" role="progressbar" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-full bg-primary rounded-full" style="width: 64%;"></div>
+            </div>
+            <div class="flex items-center justify-between pt-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SECP Reg: SAMPLE-48291</span>
+              <a href="@Url.Action("Donate", "Donation", new { area = "" })?cause=Education&ngo=Roshan+Taleem+Trust" class="inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">Donate Now</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cause 2 -->
+        <article data-cause-card data-cause-category="Health" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+          <div>
+            <figure class="w-full h-48 bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center gap-xs">
+              <span class="material-symbols-outlined text-[32px] text-on-surface-variant" aria-hidden="true">photo_camera</span>
+              <figcaption class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Partner NGO photo</figcaption>
+            </figure>
+            <div class="p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Health</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sehat-e-Aam Network</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Mobile Maternal Clinics in Swat</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Funding prenatal checkups, essential medicines, and clean delivery kits for 400 mothers.</p>
+            </div>
+          </div>
+          <div class="p-lg pt-0 flex flex-col gap-sm">
+            <div class="flex items-center justify-between tabular-nums">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Rs 820,000 raised</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Goal: Rs 1,200,000</span>
+            </div>
+            <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-full bg-primary rounded-full" style="width: 68%;"></div>
+            </div>
+            <div class="flex items-center justify-between pt-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SECP Reg: SAMPLE-51903</span>
+              <a href="@Url.Action("Donate", "Donation", new { area = "" })?cause=Health&ngo=Sehat-e-Aam+Network" class="inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">Donate Now</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Cause 3 -->
+        <article data-cause-card data-cause-category="Food Zakat" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+          <div>
+            <figure class="w-full h-48 bg-surface-container border-b border-outline-variant flex flex-col items-center justify-center gap-xs">
+              <span class="material-symbols-outlined text-[32px] text-on-surface-variant" aria-hidden="true">photo_camera</span>
+              <figcaption class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Partner NGO photo</figcaption>
+            </figure>
+            <div class="p-lg flex flex-col gap-sm">
+              <div class="flex items-center justify-between gap-sm">
+                <span class="px-sm py-xs rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">Food · Zakat Eligible</span>
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Dastarkhwan Society</span>
+              </div>
+              <h3 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Monthly Ration Packs for Lahore</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Delivering 30-day flour, lentils, cooking oil, and tea staples to 250 widow-led households.</p>
+            </div>
+          </div>
+          <div class="p-lg pt-0 flex flex-col gap-sm">
+            <div class="flex items-center justify-between tabular-nums">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Rs 450,000 raised</span>
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Goal: Rs 500,000</span>
+            </div>
+            <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100">
+              <div class="h-full bg-primary rounded-full" style="width: 90%;"></div>
+            </div>
+            <div class="flex items-center justify-between pt-xs">
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SWD Reg: SAMPLE-7714</span>
+              <a href="@Url.Action("Donate", "Donation", new { area = "" })?cause=Food&ngo=Dastarkhwan+Society" class="inline-flex items-center justify-center px-md py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">Donate Now</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>

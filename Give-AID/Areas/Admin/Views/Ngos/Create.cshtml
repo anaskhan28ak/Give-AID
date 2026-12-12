@@ -1,0 +1,79 @@
+@{
+    ViewData["Title"] = "Admin NGO Form";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md lg:px-xl py-sm lg:py-0 min-h-[64px] lg:h-20 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Add / Edit NGO</h1>
+        <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+      <a href="@Url.Action("Index", "Ngos", new { area = "Admin" })" class="px-md py-sm min-h-[44px] inline-flex items-center rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">Back to NGOs</a>
+    </header>
+
+    <main class="p-md md:p-xl max-w-[900px]">
+      <form data-demo-form data-demo-message="NGO saved (demo preview)." class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-lg">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">NGO Name</span>
+            <input type="text" placeholder="Enter NGO name" value="Roshan Taleem Trust" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">SECP Registration Number</span>
+            <input type="text" placeholder="SECP Reg: SAMPLE-0000" value="SECP Reg: SAMPLE-48291" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface tabular-nums">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">City</span>
+            <select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+              <option selected>Karachi</option>
+              <option>Lahore</option>
+              <option>Islamabad</option>
+              <option>Peshawar</option>
+              <option>Quetta</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Contact Email</span>
+            <input type="email" placeholder="name@@example.com" value="name@@example.com" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Website</span>
+          <input type="url" placeholder="https://example.com" value="https://sample-ngo.example.com" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+        </label>
+
+        <!-- Logo Upload -->
+        <div class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">NGO Logo</span>
+          <div class="border-2 border-dashed border-outline-variant rounded-md bg-surface-container-low p-lg flex flex-col items-center justify-center text-center gap-xs">
+            <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">cloud_upload</span>
+            <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Upload NGO logo</p>
+            <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">JPG or PNG · Max 2 MB</p>
+          </div>
+        </div>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Description</span>
+          <textarea rows="3" placeholder="Describe the NGO&#39;s mission and programmes..." class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface">Operating 34 solar-powered primary schools and girls&#39; literacy centers across rural Sindh.</textarea>
+        </label>
+
+        <!-- Verification Status Toggle -->
+        <div class="flex items-center justify-between gap-md p-md rounded-md bg-surface-container border border-outline-variant">
+          <div>
+            <p class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Verification Status</p>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Mark NGO as Verified after SECP and audit review.</p>
+          </div>
+          <button type="button" role="switch" aria-checked="true" aria-label="Verification status" class="w-14 h-8 rounded-full bg-primary p-1 flex items-center justify-end">
+            <span class="w-6 h-6 rounded-full bg-on-primary block"></span>
+          </button>
+        </div>
+
+        <div class="flex items-center justify-end gap-md pt-md border-t border-outline-variant">
+          <a href="@Url.Action("Index", "Ngos", new { area = "Admin" })" class="px-lg py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">Cancel</a>
+          <button type="submit" class="px-md md:px-xl py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">Save</button>
+        </div>
+      </form>
+    </main>

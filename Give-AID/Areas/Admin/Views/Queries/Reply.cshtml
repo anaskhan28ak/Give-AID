@@ -1,0 +1,88 @@
+@{
+    ViewData["Title"] = "Admin Query Reply";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md lg:px-xl py-sm lg:py-0 min-h-[64px] lg:h-20 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Query Reply</h1>
+        <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+      <a href="@Url.Action("Index", "Queries", new { area = "Admin" })" class="inline-flex items-center gap-sm px-md py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Back to Queries</span>
+      </a>
+    </header>
+
+    <main class="p-md md:p-xl flex flex-col gap-lg">
+      <!-- Status Change Confirmation Banner -->
+      <div role="status" class="bg-success-container text-on-success-container border border-outline-variant rounded-md px-lg py-md flex items-center justify-between gap-md">
+        <div class="flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Reply sent to Bilal Mahmood. Query status changed to Replied.</span>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-success text-on-success font-label text-label-sm shrink-0" data-design-text-token="label-sm">Replied</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-lg items-start">
+        <!-- Left: Donor Query Details -->
+        <section class="lg:col-span-5 bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm pb-md border-b border-outline-variant">
+            <div class="flex flex-col gap-xs">
+              <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">QRY-1042 · Sample data</span>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Donor Query Details</h2>
+            </div>
+            <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Replied</span>
+          </div>
+
+          <dl class="flex flex-col gap-sm bg-surface-container-low p-md rounded border border-outline-variant">
+            <div class="flex items-center justify-between gap-sm">
+              <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Donor Name</dt>
+              <dd class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Bilal Mahmood</dd>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Email</dt>
+              <dd class="font-body text-body-md text-on-surface" data-design-text-token="body-md">name@@example.com</dd>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Category</dt>
+              <dd class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Donation issue</dd>
+            </div>
+            <div class="flex items-center justify-between gap-sm">
+              <dt class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Date</dt>
+              <dd class="font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">09 Dec 2026</dd>
+            </div>
+          </dl>
+
+          <div class="flex flex-col gap-xs">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Donor Message</span>
+            <p class="font-body text-body-md text-on-surface text-pretty bg-surface-container-low p-md rounded border border-outline-variant" data-design-text-token="body-md">Assalam-o-Alaikum, I made a PKR 15,000 bank transfer for Solar Primary Classrooms yesterday, and I have not received my confirmation receipt by email yet.</p>
+          </div>
+        </section>
+
+        <!-- Right: Reply Form -->
+        <section class="lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm pb-md border-b border-outline-variant">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Compose Reply</h2>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+          </div>
+
+          <form data-demo-form data-demo-message="Reply sent to donor (demo preview)." class="flex flex-col gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="reply-message" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Reply Message</label>
+              <textarea id="reply-message" rows="7" class="w-full px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md">Wa-alaikum-assalam Bilal, thank you for your generous contribution. We have verified your bank transfer for Solar Primary Classrooms and re-sent receipt GA-2026-0839 to name@@example.com.</textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-end gap-md pt-sm">
+              <button type="button" class="inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">task_alt</span>
+                <span>Mark as Resolved</span>
+              </button>
+              <button type="submit" class="inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+                <span>Send Reply</span>
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>

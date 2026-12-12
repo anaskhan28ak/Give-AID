@@ -1,0 +1,81 @@
+@{
+    ViewData["Title"] = "Programmes";
+}
+
+<main data-filterable-root class="flex-1 max-w-[1280px] w-full mx-auto px-md md:px-xl py-lg md:py-2xl flex flex-col gap-xl">
+    <!-- Page Header -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-lg">
+      <div class="flex flex-col gap-xs max-w-prose">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Welfare Programmes</h1>
+        <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+          Explore ongoing education, healthcare, and special children initiatives run by verified partner NGOs.
+        </p>
+      </div>
+      <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm shrink-0 w-fit" data-design-text-token="label-sm">Sample data</span>
+    </section>
+
+    <!-- Category Tabs -->
+    <div class="flex flex-wrap gap-sm border-b border-outline-variant pb-md" role="tablist" aria-label="Programme categories">
+      <button type="button" role="tab" aria-selected="true" data-filter-btn="all" class="px-lg py-sm min-h-[44px] rounded-full bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">All</button>
+      <button type="button" role="tab" aria-selected="false" data-filter-btn="education" class="px-lg py-sm min-h-[44px] rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">Education</button>
+      <button type="button" role="tab" aria-selected="false" class="px-lg py-sm min-h-[44px] rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="health care">Health Care</button>
+      <button type="button" role="tab" aria-selected="false" class="px-lg py-sm min-h-[44px] rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="special children">Special Children</button>
+    </div>
+
+    <!-- Programme Cards Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+      <!-- Programme 1 -->
+      <article data-filter-item data-filter-tags="education" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col justify-between gap-lg">
+        <div class="flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Education</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+          </div>
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Solar Primary Classrooms</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Equipping 34 rural primary schools in Sindh with solar fans, lighting, and Urdu/English textbooks.
+          </p>
+        </div>
+        <div class="flex flex-col gap-md pt-md border-t border-outline-variant">
+          <p class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Start Date: 15 Jan 2027</p>
+          <a href="@Url.Action("Details", "Programmes", new { area = "" })" class="w-full inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">View &amp; Show Interest</a>
+        </div>
+      </article>
+
+      <!-- Programme 2 -->
+      <article data-filter-item data-filter-tags="health care" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col justify-between gap-lg">
+        <div class="flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Health Care</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+          </div>
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Mobile Maternal Clinics</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Weekly prenatal checkups and pediatric vaccinations delivered to remote villages in KP.
+          </p>
+        </div>
+        <div class="flex flex-col gap-md pt-md border-t border-outline-variant">
+          <p class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Start Date: 01 Feb 2027</p>
+          <a href="@Url.Action("Details", "Programmes", new { area = "" })" class="w-full inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">View &amp; Show Interest</a>
+        </div>
+      </article>
+
+      <!-- Programme 3 -->
+      <article data-filter-item data-filter-tags="special children" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col justify-between gap-lg">
+        <div class="flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm">
+            <span class="px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">Special Children</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+          </div>
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Inclusive Learning &amp; Speech Therapy</h2>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Free speech therapy and assistive learning kits for children with hearing and mobility needs.
+          </p>
+        </div>
+        <div class="flex flex-col gap-md pt-md border-t border-outline-variant">
+          <p class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Start Date: 10 Feb 2027</p>
+          <a href="@Url.Action("Details", "Programmes", new { area = "" })" class="w-full inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">View &amp; Show Interest</a>
+        </div>
+      </article>
+    </section>
+  </main>

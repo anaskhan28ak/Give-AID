@@ -1,0 +1,278 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+<!-- Mobile Navigation Drawer -->
+<div id="mobile-nav-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation menu" class="hidden fixed inset-0 z-50">
+    <div class="w-[310px] max-w-[85vw] bg-surface-container-lowest border-r border-outline-variant h-full flex flex-col justify-between p-lg overflow-y-auto">
+        <div class="flex flex-col gap-lg">
+            <div class="flex items-center justify-between pb-md border-b border-outline-variant">
+                <a href="index.html" class="flex items-center gap-sm">
+                    <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+                        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+                    </div>
+                    <span class="font-headline text-title-md text-primary" data-design-text-token="title-md">Give-AID</span>
+                </a>
+                <button type="button" data-mobile-menu-close aria-label="Close navigation menu" class="w-10 h-10 rounded border border-outline-variant flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+                </button>
+            </div>
+
+            <nav aria-label="Mobile main navigation" class="flex flex-col gap-xs">
+                <a href="index.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+                    <span>Home</span>
+                </a>
+                <a href="ngos.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified</span>
+                    <span>NGOs & Causes</span>
+                </a>
+                <a href="programmes.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">workspaces</span>
+                    <span>Programmes</span>
+                </a>
+                <a href="events.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">event</span>
+                    <span>Events</span>
+                </a>
+                <a href="gallery.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">photo_library</span>
+                    <span>Gallery</span>
+                </a>
+                <a href="partners.html" class="flex items-center gap-sm px-md py-sm rounded bg-primary-container text-primary font-label text-label-lg" data-design-text-token="label-lg">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">handshake</span>
+                    <span>Our Partners</span>
+                </a>
+                <a href="about.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+                    <span>About Us</span>
+                </a>
+                <a href="help.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">help</span>
+                    <span>Help & FAQ</span>
+                </a>
+                <a href="contact.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">mail</span>
+                    <span>Contact Us</span>
+                </a>
+                <a href="query.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">support_agent</span>
+                    <span>Ask a Query</span>
+                </a>
+                <a href="donor-dashboard.html" class="flex items-center gap-sm px-md py-sm rounded text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">account_circle</span>
+                    <span>Donor Dashboard</span>
+                </a>
+            </nav>
+
+            <div class="flex flex-col gap-sm pt-md border-t border-outline-variant">
+                <a href="donate.html" class="w-full inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">favorite</span>
+                    <span>Donate Now</span>
+                </a>
+                <a href="login.html" class="w-full inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">
+                    <span>Sign In</span>
+                </a>
+                <a href="register.html" class="w-full inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">
+                    <span>Create Donor Account</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="pt-md border-t border-outline-variant flex flex-col gap-xs mt-lg">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Platform Reg: SECP-SAMPLE-0000</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">name@example.com · +92 XX XXXX XXXX</span>
+        </div>
+    </div>
+    <div data-drawer-backdrop class="flex-1 bg-on-surface/40 cursor-pointer"></div>
+</div>
+
+<main data-filterable-root class="flex-1 max-w-[1280px] w-full mx-auto px-md md:px-xl py-lg md:py-2xl flex flex-col gap-xl">
+    <!-- Page Title & Intro -->
+    <section class="flex flex-col md:flex-row md:items-end justify-between gap-lg">
+        <div class="flex flex-col gap-xs max-w-prose">
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Our Partners</h1>
+            <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">
+                Corporate and community sponsors supporting verified NGOs across Pakistan with matching grants and in-kind aid.
+            </p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm shrink-0 w-fit" data-design-text-token="label-sm">Sample data</span>
+    </section>
+
+    <!-- Category Filter -->
+    <div class="flex flex-wrap items-center gap-sm" role="group" aria-label="Filter partners by category">
+        <button type="button" aria-pressed="true" class="px-md py-sm min-h-[44px] rounded-full bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="all">All</button>
+        <button type="button" aria-pressed="false" class="px-md py-sm min-h-[44px] rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="education">Education</button>
+        <button type="button" aria-pressed="false" class="px-md py-sm min-h-[44px] rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="health">Health</button>
+        <button type="button" aria-pressed="false" class="px-md py-sm min-h-[44px] rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="food">Food</button>
+        <button type="button" aria-pressed="false" class="px-md py-sm min-h-[44px] rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="shelter">Shelter</button>
+    </div>
+
+    <!-- Partner Cards Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg items-stretch">
+        <!-- Partner 1 -->
+        <article data-filter-item data-filter-tags="education" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                    <div class="w-16 h-16 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-primary shrink-0" aria-label="Partner logo placeholder">
+                        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">school</span>
+                    </div>
+                    <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                    <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Lahore Book House</h2>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                        Provides Urdu and English school textbooks and stationery kits for Roshan Taleem Trust classrooms.
+                    </p>
+                </div>
+            </div>
+            <div class="pt-md border-t border-outline-variant flex items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Education</span>
+                <a href="ngos.html" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+                    <span>Visit Website</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+            </div>
+        </article>
+
+        <!-- Partner 2 -->
+        <article data-filter-item data-filter-tags="health" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                    <div class="w-16 h-16 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-primary shrink-0" aria-label="Partner logo placeholder">
+                        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">local_hospital</span>
+                    </div>
+                    <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                    <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Margalla Pharma Group</h2>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                        Supplies essential pediatric vaccines and maternal health kits to Sehat-e-Aam Network clinics.
+                    </p>
+                </div>
+            </div>
+            <div class="pt-md border-t border-outline-variant flex items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Health</span>
+                <a href="ngos.html" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+                    <span>Visit Website</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+            </div>
+        </article>
+
+        <!-- Partner 3 -->
+        <article data-filter-item data-filter-tags="food" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                    <div class="w-16 h-16 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-primary shrink-0" aria-label="Partner logo placeholder">
+                        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">rice_bowl</span>
+                    </div>
+                    <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                    <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Karachi Crescent Foods</h2>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                        Donates flour, lentils, and cooking oil monthly for Dastarkhwan Welfare Society ration drives.
+                    </p>
+                </div>
+            </div>
+            <div class="pt-md border-t border-outline-variant flex items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Food</span>
+                <a href="ngos.html" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+                    <span>Visit Website</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+            </div>
+        </article>
+
+        <!-- Partner 4 -->
+        <article data-filter-item data-filter-tags="shelter" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                    <div class="w-16 h-16 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-primary shrink-0" aria-label="Partner logo placeholder">
+                        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">home_work</span>
+                    </div>
+                    <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                    <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Indus Valley Builders</h2>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                        Contributes flood-resilient bricks and roofing materials for Umeed-e-Sahar Foundation housing.
+                    </p>
+                </div>
+            </div>
+            <div class="pt-md border-t border-outline-variant flex items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Shelter</span>
+                <a href="ngos.html" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+                    <span>Visit Website</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+            </div>
+        </article>
+
+        <!-- Partner 5 -->
+        <article data-filter-item data-filter-tags="education health" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                    <div class="w-16 h-16 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-primary shrink-0" aria-label="Partner logo placeholder">
+                        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">solar_power</span>
+                    </div>
+                    <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                    <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Thar Solar Works</h2>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                        Installs off-grid solar panels and battery banks in rural primary schools across Sindh.
+                    </p>
+                </div>
+            </div>
+            <div class="pt-md border-t border-outline-variant flex items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Education</span>
+                <a href="ngos.html" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+                    <span>Visit Website</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+            </div>
+        </article>
+
+        <!-- Partner 6 -->
+        <article data-filter-item data-filter-tags="food shelter" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col justify-between gap-lg">
+            <div class="flex flex-col gap-md">
+                <div class="flex items-center justify-between gap-sm">
+                    <div class="w-16 h-16 rounded-md bg-surface-container border border-outline-variant flex items-center justify-center text-primary shrink-0" aria-label="Partner logo placeholder">
+                        <span class="material-symbols-outlined text-[28px]" aria-hidden="true">local_shipping</span>
+                    </div>
+                    <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+                </div>
+                <div class="flex flex-col gap-xs">
+                    <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Bolan Logistics Co.</h2>
+                    <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                        Provides zero-cost freight transport for emergency food and medical relief shipments.
+                    </p>
+                </div>
+            </div>
+            <div class="pt-md border-t border-outline-variant flex items-center justify-between gap-sm">
+                <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Food</span>
+                <a href="ngos.html" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+                    <span>Visit Website</span>
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">open_in_new</span>
+                </a>
+            </div>
+        </article>
+    </section>
+
+    <!-- Become a Partner CTA Box -->
+    <section class="bg-surface-container border border-outline-variant rounded-md p-md md:p-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+        <div class="flex flex-col gap-xs max-w-prose">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Become a Partner</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Join our network of corporate sponsors and community organizations supporting verified Pakistani NGOs.
+            </p>
+        </div>
+        <a href="ngos.html" class="inline-flex items-center justify-center gap-sm px-md md:px-xl py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+            <span>Apply to Partner</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
+    </section>
+</main>

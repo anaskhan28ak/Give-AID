@@ -1,0 +1,139 @@
+@{
+    ViewData["Title"] = "Payment & Receipt";
+}
+
+<main class="flex-1 max-w-[1280px] w-full mx-auto px-md md:px-xl py-lg md:py-2xl grid grid-cols-12 gap-xl items-start">
+    <!-- Left 7 cols: Payment Method & Card / Wallet Inputs -->
+    <div class="col-span-12 lg:col-span-7 bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <span class="font-label text-label-sm text-primary uppercase" data-design-text-token="label-sm">Step 3 of 3 · Payment</span>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Complete Your Payment</h1>
+        </div>
+        <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+          <span>Verified</span>
+        </span>
+      </div>
+
+      <!-- Unified 4 Payment Methods -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-sm" role="tablist" aria-label="Payment methods">
+        <button role="tab" data-checkout-method="Card" aria-selected="true" type="button" class="p-md rounded-md border-2 border-primary bg-primary-container text-left flex flex-col gap-xs">
+          <span class="font-title text-title-md text-primary" data-design-text-token="title-md">Card</span>
+          <span class="font-label text-label-sm text-on-primary-container" data-design-text-token="label-sm">Visa, Mastercard</span>
+        </button>
+        <button role="tab" data-checkout-method="JazzCash" aria-selected="false" type="button" class="p-md rounded-md border border-outline-variant bg-surface-container-lowest text-left flex flex-col gap-xs">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">JazzCash</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Mobile Wallet</span>
+        </button>
+        <button role="tab" data-checkout-method="Easypaisa" aria-selected="false" type="button" class="p-md rounded-md border border-outline-variant bg-surface-container-lowest text-left flex flex-col gap-xs">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Easypaisa</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Mobile Wallet</span>
+        </button>
+        <button role="tab" data-checkout-method="Bank Transfer" aria-selected="false" type="button" class="p-md rounded-md border border-outline-variant bg-surface-container-lowest text-left flex flex-col gap-xs">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Bank Transfer</span>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Direct IBAN</span>
+        </button>
+      </div>
+
+      <!-- Segmented Card Form (Placeholder hints only) -->
+      <div data-checkout-panel="Card" class="flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Cardholder Name</span>
+          <input type="text" placeholder="Full name on card" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Card Number</span>
+          <input type="text" placeholder="XXXX XXXX XXXX XXXX" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <div class="grid grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Expiry Date</span>
+            <input type="text" placeholder="MM / YY" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">CVV</span>
+            <input type="password" placeholder="XXX" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+      </div>
+
+      
+      <div data-checkout-panel="JazzCash" class="hidden flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">JazzCash Mobile Number</span>
+          <input type="tel" placeholder="03XX XXXXXXX" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <p class="font-body text-body-md text-on-surface-variant">You will receive an MPIN confirmation prompt on your JazzCash mobile wallet.</p>
+      </div>
+      <div data-checkout-panel="Easypaisa" class="hidden flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Easypaisa Account Number</span>
+          <input type="tel" placeholder="03XX XXXXXXX" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <p class="font-body text-body-md text-on-surface-variant">Approve the PKR donation prompt inside your Easypaisa app.</p>
+      </div>
+      <div data-checkout-panel="Bank Transfer" class="hidden flex flex-col gap-md">
+        <div class="bg-surface-container-low border border-outline-variant rounded p-md flex flex-col gap-xs tabular-nums">
+          <span class="font-label text-label-sm text-on-surface-variant">Partner Bank · Give-AID Escrow (Sample)</span>
+          <span class="font-label text-label-lg text-on-surface">PKxx XXXX XXXX XXXX XXXX XXXX</span>
+        </div>
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Transfer Reference Number</span>
+          <input type="text" placeholder="Enter bank transaction ID" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface tabular-nums focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+      </div>
+
+      <button id="checkout-pay-btn" type="button" class="w-full inline-flex items-center justify-center gap-sm px-md md:px-xl py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg tabular-nums" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+        <span>Pay Rs 2,500 Now</span>
+      </button>
+    </div>
+
+    <!-- Right 5 cols: Order Summary + Direct Bank Details -->
+    <aside class="col-span-12 lg:col-span-5 flex flex-col gap-lg">
+      <div class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-md">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Contribution Summary</h2>
+        <div class="flex flex-col gap-sm divide-y divide-outline-variant">
+          <div class="flex justify-between pt-xs">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Donor</span>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">name@@example.com</span>
+          </div>
+          <div class="flex justify-between pt-sm">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">NGO</span>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Roshan Taleem Trust</span>
+          </div>
+          <div class="flex justify-between pt-sm">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Registration No.</span>
+            <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">SECP Reg: SAMPLE-48291</span>
+          </div>
+          <div class="flex justify-between pt-sm">
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Cause</span>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Zakat · Solar Classrooms</span>
+          </div>
+          <div class="flex justify-between pt-sm">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Total Payable</span>
+            <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">Rs 2,500</span>
+          </div>
+        </div>
+      </div>
+
+      <details class="bg-surface-container border border-outline-variant rounded-md p-lg">
+        <summary class="font-title text-title-md text-on-surface cursor-pointer flex items-center justify-between list-none" data-design-text-token="title-md">
+          <span>Bank transfer details (sample)</span>
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant" aria-hidden="true">expand_more</span>
+        </summary>
+        <div class="pt-md flex flex-col gap-sm">
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Prefer direct deposit? Transfer to the NGO account using the sample IBAN below:
+          </p>
+          <div class="bg-surface-container-lowest border border-outline-variant rounded p-md flex flex-col gap-xs tabular-nums">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Partner Bank · Give-AID Escrow (Sample)</span>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">PKxx XXXX XXXX XXXX XXXX XXXX</span>
+          </div>
+        </div>
+      </details>
+    </aside>
+  </main>

@@ -1,0 +1,228 @@
+@{
+    var curController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "";
+    string AdminNav(string controller, string activeCss, string idleCss) =>
+        string.Equals(controller, curController, StringComparison.OrdinalIgnoreCase) ? activeCss : idleCss;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="@Url.Content("~/lib/assets/js/tailwind-config.js")"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@@400;500;600;700&amp;family=Noto+Nastaliq+Urdu:wght@@400;700&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@@100..700,0..1&amp;display=block" rel="stylesheet">
+    <link rel="stylesheet" href="@Url.Content("~/lib/assets/css/site.css")">
+    <title>@(ViewData["Title"] ?? "Dashboard") — Give-AID Admin</title>
+    <script>
+        var GA = {
+            adminHome: '@Url.Action("Index", "Dashboard", new { area = "Admin" })'
+        };
+    </script>
+    @await RenderSectionAsync("Head", required: false)
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex">
+
+  <!-- Admin Desktop Sidebar (14 items) -->
+  <aside class="hidden lg:flex w-64 bg-primary text-on-primary min-h-screen p-lg flex-col justify-between shrink-0 gap-lg">
+    <div class="flex flex-col gap-lg">
+      <a href="@Url.Action("Index", "Dashboard", new { area = "Admin" })" class="flex items-center gap-sm">
+        <div class="w-9 h-9 rounded-md bg-accent text-on-accent flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">volunteer_activism</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-headline text-title-md text-on-primary leading-none" data-design-text-token="title-md">Give-AID Admin</span>
+          <span class="font-label text-label-sm text-accent" data-design-text-token="label-sm">Oversight Portal</span>
+        </div>
+      </a>
+
+      <nav aria-label="Admin navigation" class="flex flex-col gap-xs">
+        <a href="@Url.Action("Index", "Dashboard", new { area = "Admin" })" class="@AdminNav("Dashboard", "flex items-center gap-sm px-md py-xs rounded bg-primary-hover text-on-primary font-label text-label-lg", "flex items-center gap-sm px-md py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-lg")" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+          <span>Overview</span>
+        </a>
+        <a href="@Url.Action("Index", "Partners", new { area = "Admin" })" class="@AdminNav("Partners", "flex items-center gap-sm px-md py-xs rounded bg-primary-hover text-on-primary font-label text-label-lg", "flex items-center gap-sm px-md py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-lg")" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">handshake</span>
+          <span>Partners</span>
+        </a>
+        <a href="@Url.Action("Index", "AboutPages", new { area = "Admin" })" class="@AdminNav("AboutPages", "flex items-center gap-sm px-md py-xs rounded bg-primary-hover text-on-primary font-label text-label-lg", "flex items-center gap-sm px-md py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-lg")" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+          <span>About Pages</span>
+        </a>
+        <a href="@Url.Action("Index", "Faqs", new { area = "Admin" })" class="@AdminNav("Faqs", "flex items-center gap-sm px-md py-xs rounded bg-primary-hover text-on-primary font-label text-label-lg", "flex items-center gap-sm px-md py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-lg")" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+          <span>Help FAQs</span>
+        </a>
+        <a href="@Url.Action("Index", "Causes", new { area = "Admin" })" class="@AdminNav("Causes", "flex items-center gap-sm px-md py-xs rounded bg-primary-hover text-on-primary font-label text-label-lg", "flex items-center gap-sm px-md py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-lg")" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>
+          <span>Causes & Amounts</span>
+        </a>
+        <a href="@Url.Action("Index", "Ngos", new { area = "Admin" })" class="@AdminNav("Ngos", "flex items-center gap-sm px-md py-xs rounded bg-primary-hover text-on-primary font-label text-label-lg", "flex items-center gap-sm px-md py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-lg")" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+          <span>NGOs</span>
+        </a>
+        <a href="@Url.Action("Index", "Programmes", new { area = "Admin" })" class="@AdminNav("Programmes", "flex items-center gap-sm px-md py-xs rounded bg-primary-hover text-on-primary font-label text-label-lg", "flex items-center gap-sm px-md py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-lg")" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspaces</span>
+          <span>Programmes</span>
+        </a>
+        <a href="@Url.Action("Index", "Events", new { area = "Admin" })" class="@AdminNav("Events", "flex items-center gap-sm px-md py-xs rounded bg-primary-hover text-on-primary font-label text-label-lg", "flex items-center gap-sm px-md py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-lg")" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
+          <span>Events</span>
+        </a>
+        <a href="@Url.Action("Index", "Gallery", new { area = "Admin" })" class="@AdminNav("Gallery", "flex items-center gap-sm px-md py-xs rounded bg-primary-hover text-on-primary font-label text-label-lg", "flex items-center gap-sm px-md py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-lg")" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_library</span>
+          <span>Gallery</span>
+        </a>
+        <a href="@Url.Action("Index", "Queries", new { area = "Admin" })" class="@AdminNav("Queries", "flex items-center gap-sm px-md py-xs rounded bg-primary-hover text-on-primary font-label text-label-lg", "flex items-center gap-sm px-md py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-lg")" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+          <span>Queries</span>
+        </a>
+        <a href="@Url.Action("Index", "Members", new { area = "Admin" })" class="@AdminNav("Members", "flex items-center gap-sm px-md py-xs rounded bg-primary-hover text-on-primary font-label text-label-lg", "flex items-center gap-sm px-md py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-lg")" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+          <span>Members</span>
+        </a>
+        <a href="@Url.Action("Index", "Donations", new { area = "Admin" })" class="@AdminNav("Donations", "flex items-center gap-sm px-md py-xs rounded bg-primary-hover text-on-primary font-label text-label-lg", "flex items-center gap-sm px-md py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-lg")" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+          <span>Donations</span>
+        </a>
+        <a href="@Url.Action("Index", "Reports", new { area = "Admin" })" class="@AdminNav("Reports", "flex items-center gap-sm px-md py-xs rounded bg-primary-hover text-on-primary font-label text-label-lg", "flex items-center gap-sm px-md py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-lg")" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assessment</span>
+          <span>Reports</span>
+        </a>
+        <a href="@Url.Action("Index", "Settings", new { area = "Admin" })" class="@AdminNav("Settings", "flex items-center gap-sm px-md py-xs rounded bg-primary-hover text-on-primary font-label text-label-lg", "flex items-center gap-sm px-md py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-lg")" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="pt-lg border-t border-on-primary/20 flex flex-col gap-sm">
+      <div class="flex items-center gap-sm">
+        <div class="w-9 h-9 rounded-full bg-accent text-on-accent flex items-center justify-center font-label text-label-sm">SA</div>
+        <div class="flex flex-col">
+          <span class="font-label text-label-lg text-on-primary" data-design-text-token="label-lg">Sana Ahmed</span>
+          <span class="font-label text-label-sm opacity-80" data-design-text-token="label-sm">Compliance Lead</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-between gap-sm pt-xs">
+        <a href="@Url.Action("Index", "Home", new { area = "" })" class="font-label text-label-sm text-accent hover:underline">Public Site</a>
+        <a href="@Url.Action("Login", "Account", new { area = "Admin" })" class="font-label text-label-sm text-on-primary opacity-80 hover:opacity-100">Sign Out</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Admin Mobile Drawer -->
+  <div id="admin-mobile-drawer" role="dialog" aria-modal="true" aria-label="Admin mobile navigation" class="hidden fixed inset-0 z-50">
+    <aside class="w-[300px] max-w-[85vw] bg-primary text-on-primary h-full p-md flex flex-col justify-between overflow-y-auto">
+      <div class="flex flex-col gap-md">
+        <div class="flex items-center justify-between pb-sm border-b border-on-primary/20">
+          <a href="@Url.Action("Index", "Dashboard", new { area = "Admin" })" class="flex items-center gap-sm">
+            <div class="w-8 h-8 rounded bg-accent text-on-accent flex items-center justify-center">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volunteer_activism</span>
+            </div>
+            <span class="font-headline text-title-md text-on-primary" data-design-text-token="title-md">Give-AID Admin</span>
+          </a>
+          <button type="button" data-admin-menu-close aria-label="Close admin menu" class="w-10 h-10 rounded flex items-center justify-center text-on-primary hover:bg-primary-hover">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <nav aria-label="Admin mobile navigation" class="flex flex-col gap-xs">
+          <a href="@Url.Action("Index", "Dashboard", new { area = "Admin" })" class="@AdminNav("Dashboard", "flex items-center gap-sm px-sm py-xs rounded bg-primary-hover text-on-primary font-label text-label-sm", "flex items-center gap-sm px-sm py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-sm")" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dashboard</span>
+            <span>Overview</span>
+          </a>
+          <a href="@Url.Action("Index", "Partners", new { area = "Admin" })" class="@AdminNav("Partners", "flex items-center gap-sm px-sm py-xs rounded bg-primary-hover text-on-primary font-label text-label-sm", "flex items-center gap-sm px-sm py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-sm")" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">handshake</span>
+            <span>Partners</span>
+          </a>
+          <a href="@Url.Action("Index", "AboutPages", new { area = "Admin" })" class="@AdminNav("AboutPages", "flex items-center gap-sm px-sm py-xs rounded bg-primary-hover text-on-primary font-label text-label-sm", "flex items-center gap-sm px-sm py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-sm")" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">info</span>
+            <span>About Pages</span>
+          </a>
+          <a href="@Url.Action("Index", "Faqs", new { area = "Admin" })" class="@AdminNav("Faqs", "flex items-center gap-sm px-sm py-xs rounded bg-primary-hover text-on-primary font-label text-label-sm", "flex items-center gap-sm px-sm py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-sm")" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">help</span>
+            <span>Help FAQs</span>
+          </a>
+          <a href="@Url.Action("Index", "Causes", new { area = "Admin" })" class="@AdminNav("Causes", "flex items-center gap-sm px-sm py-xs rounded bg-primary-hover text-on-primary font-label text-label-sm", "flex items-center gap-sm px-sm py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-sm")" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">category</span>
+            <span>Causes & Amounts</span>
+          </a>
+          <a href="@Url.Action("Index", "Ngos", new { area = "Admin" })" class="@AdminNav("Ngos", "flex items-center gap-sm px-sm py-xs rounded bg-primary-hover text-on-primary font-label text-label-sm", "flex items-center gap-sm px-sm py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-sm")" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified</span>
+            <span>NGOs</span>
+          </a>
+          <a href="@Url.Action("Index", "Programmes", new { area = "Admin" })" class="@AdminNav("Programmes", "flex items-center gap-sm px-sm py-xs rounded bg-primary-hover text-on-primary font-label text-label-sm", "flex items-center gap-sm px-sm py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-sm")" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">workspaces</span>
+            <span>Programmes</span>
+          </a>
+          <a href="@Url.Action("Index", "Events", new { area = "Admin" })" class="@AdminNav("Events", "flex items-center gap-sm px-sm py-xs rounded bg-primary-hover text-on-primary font-label text-label-sm", "flex items-center gap-sm px-sm py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-sm")" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">event</span>
+            <span>Events</span>
+          </a>
+          <a href="@Url.Action("Index", "Gallery", new { area = "Admin" })" class="@AdminNav("Gallery", "flex items-center gap-sm px-sm py-xs rounded bg-primary-hover text-on-primary font-label text-label-sm", "flex items-center gap-sm px-sm py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-sm")" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">photo_library</span>
+            <span>Gallery</span>
+          </a>
+          <a href="@Url.Action("Index", "Queries", new { area = "Admin" })" class="@AdminNav("Queries", "flex items-center gap-sm px-sm py-xs rounded bg-primary-hover text-on-primary font-label text-label-sm", "flex items-center gap-sm px-sm py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-sm")" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+            <span>Queries</span>
+          </a>
+          <a href="@Url.Action("Index", "Members", new { area = "Admin" })" class="@AdminNav("Members", "flex items-center gap-sm px-sm py-xs rounded bg-primary-hover text-on-primary font-label text-label-sm", "flex items-center gap-sm px-sm py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-sm")" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">group</span>
+            <span>Members</span>
+          </a>
+          <a href="@Url.Action("Index", "Donations", new { area = "Admin" })" class="@AdminNav("Donations", "flex items-center gap-sm px-sm py-xs rounded bg-primary-hover text-on-primary font-label text-label-sm", "flex items-center gap-sm px-sm py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-sm")" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">payments</span>
+            <span>Donations</span>
+          </a>
+          <a href="@Url.Action("Index", "Reports", new { area = "Admin" })" class="@AdminNav("Reports", "flex items-center gap-sm px-sm py-xs rounded bg-primary-hover text-on-primary font-label text-label-sm", "flex items-center gap-sm px-sm py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-sm")" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">assessment</span>
+            <span>Reports</span>
+          </a>
+          <a href="@Url.Action("Index", "Settings", new { area = "Admin" })" class="@AdminNav("Settings", "flex items-center gap-sm px-sm py-xs rounded bg-primary-hover text-on-primary font-label text-label-sm", "flex items-center gap-sm px-sm py-xs rounded text-on-primary opacity-90 hover:opacity-100 font-label text-label-sm")" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">settings</span>
+            <span>Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-sm border-t border-on-primary/20 flex flex-col gap-xs mt-md">
+        <div class="flex items-center gap-sm">
+          <div class="w-8 h-8 rounded-full bg-accent text-on-accent flex items-center justify-center font-label text-label-sm">SA</div>
+          <div class="flex flex-col">
+            <span class="font-label text-label-sm text-on-primary" data-design-text-token="label-sm">Sana Ahmed</span>
+            <span class="font-label text-label-sm opacity-80" data-design-text-token="label-sm">Compliance Lead</span>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-xs">
+          <a href="@Url.Action("Index", "Home", new { area = "" })" class="font-label text-label-sm text-accent hover:underline">Public Site</a>
+          <a href="@Url.Action("Login", "Account", new { area = "Admin" })" class="font-label text-label-sm text-on-primary opacity-80 hover:opacity-100">Sign Out</a>
+        </div>
+      </div>
+    </aside>
+    <div data-drawer-backdrop class="flex-1 bg-on-surface/40 cursor-pointer"></div>
+  </div>
+
+  <!-- Main Admin Content -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Admin Mobile Header -->
+    <header class="lg:hidden bg-primary text-on-primary px-md h-16 flex items-center justify-between sticky top-0 z-30">
+      <a href="@Url.Action("Index", "Dashboard", new { area = "Admin" })" class="flex items-center gap-sm">
+        <div class="w-8 h-8 rounded bg-accent text-on-accent flex items-center justify-center">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">volunteer_activism</span>
+        </div>
+        <span class="font-headline text-title-md" data-design-text-token="title-md">Give-AID Admin</span>
+      </a>
+      <button type="button" data-admin-menu-open aria-label="Open admin menu" class="inline-flex items-center justify-center w-10 h-10 rounded text-on-primary hover:bg-primary-hover">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+      </button>
+    </header>
+
+    @RenderBody()
+  </div>
+
+    <script src="@Url.Content("~/lib/assets/js/site.js")"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

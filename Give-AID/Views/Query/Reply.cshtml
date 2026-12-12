@@ -1,0 +1,74 @@
+@{
+    ViewData["Title"] = "Query Reply — User View";
+}
+
+<main class="flex-1 max-w-[960px] w-full mx-auto px-md md:px-xl py-lg md:py-2xl flex flex-col gap-xl">
+    <!-- Top Query Header -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+      <div class="flex flex-col gap-xs">
+        <div class="flex items-center gap-sm">
+          <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">Query #SAMPLE-Q-1042</span>
+          <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Replied</span>
+          <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+        </div>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Receipt for Roshan Taleem Trust donation</h1>
+      </div>
+      <a href="@Url.Action("Index", "Query", new { area = "" })" class="inline-flex items-center gap-xs px-md py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg shrink-0 w-fit" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>All Queries</span>
+      </a>
+    </div>
+
+    <!-- Donor's Original Query -->
+    <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-md border-b border-outline-variant pb-sm">
+        <div class="flex items-center gap-sm">
+          <div class="w-9 h-9 rounded-full bg-surface-container text-primary flex items-center justify-center font-label text-label-lg shrink-0">AT</div>
+          <div>
+            <p class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Ayesha Tariq (You)</p>
+            <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Category: Donation issue · name@@example.com</p>
+          </div>
+        </div>
+        <span class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">08 Dec 2026, 10:15 AM</span>
+      </div>
+      <p class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">
+        Assalam-o-Alaikum, I donated Rs 2,500 to Roshan Taleem Trust yesterday under Zakat (ref SAMPLE-GA-0000), and I would like a PDF copy of the receipt sent to my email.
+      </p>
+    </article>
+
+    <!-- Threaded Admin Reply -->
+    <article class="bg-surface-container border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-md md:ml-xl">
+      <div class="flex items-center justify-between gap-md border-b border-outline-variant pb-sm">
+        <div class="flex items-center gap-sm">
+          <div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+          </div>
+          <div>
+            <p class="font-title text-title-md text-primary" data-design-text-token="title-md">Give-AID Support Team</p>
+            <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Admin Reply · Verified Support</p>
+          </div>
+        </div>
+        <span class="font-label text-label-sm text-on-surface-variant tabular-nums shrink-0" data-design-text-token="label-sm">08 Dec 2026, 02:40 PM</span>
+      </div>
+      <p class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">
+        Walaikum Assalam Ayesha, thank you for your Zakat contribution to Roshan Taleem Trust. We have re-sent your official receipt (SECP Reg: SAMPLE-48291) to name@@example.com, and you can also download it anytime from your Donor Dashboard.
+      </p>
+    </article>
+
+    <!-- Reply to this query box -->
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-md">
+      <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Reply to this query</h2>
+      <form data-demo-form data-demo-message="Reply sent successfully (demo preview)." class="flex flex-col gap-md">
+        <label class="flex flex-col gap-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Your follow-up message</span>
+          <textarea rows="3" placeholder="Write a follow-up message for the support team..." class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm text-body-md text-on-surface"></textarea>
+        </label>
+        <div class="flex justify-end">
+          <button type="submit" class="inline-flex items-center justify-center gap-sm px-md md:px-xl py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+            <span>Send Reply</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">send</span>
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>

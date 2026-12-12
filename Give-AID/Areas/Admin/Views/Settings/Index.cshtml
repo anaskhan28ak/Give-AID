@@ -1,0 +1,106 @@
+@{
+    ViewData["Title"] = "Admin Settings";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md lg:px-xl py-sm lg:py-0 min-h-[64px] lg:h-20 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Settings</h1>
+        <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+    </header>
+
+    <main class="p-md md:p-xl flex flex-col gap-lg max-w-4xl">
+      <!-- Success Banner State -->
+      <div role="status" class="bg-success-container text-on-success-container border border-outline-variant rounded-md px-lg py-md flex items-center gap-sm">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Settings saved. Sample data configuration is up to date.</span>
+      </div>
+
+      <form data-demo-form data-demo-message="Settings saved (demo preview)." class="flex flex-col gap-lg">
+        <!-- Contact Details -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm pb-sm border-b border-outline-variant">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Contact Details</h2>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+          </div>
+
+          <div class="flex flex-col gap-xs">
+            <label for="office-address" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Office Address</label>
+            <input id="office-address" type="text" value="Plot 14, Block C, Civic Centre, Karachi" class="w-full min-h-[44px] px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md">
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="contact-phone" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Phone Number</label>
+              <input id="contact-phone" type="tel" value="+92 XX XXXX XXXX" class="w-full min-h-[44px] px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md tabular-nums">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="contact-email" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Support Email</label>
+              <input id="contact-email" type="email" value="name@@example.com" class="w-full min-h-[44px] px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md">
+            </div>
+          </div>
+        </section>
+
+        <!-- Donation Link Settings -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm pb-sm border-b border-outline-variant">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Donation Link Settings</h2>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="donate-url" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Primary Donation URL</label>
+              <input id="donate-url" type="url" value="https://give-aid.example.com/donate" class="w-full min-h-[44px] px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="default-currency" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Default Currency</label>
+              <select id="default-currency" class="w-full min-h-[44px] px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md">
+                <option selected>PKR (Pakistani Rupee)</option>
+              </select>
+            </div>
+          </div>
+
+          <label class="inline-flex items-center gap-sm min-h-[44px] cursor-pointer">
+            <input type="checkbox" checked class="w-5 h-5 rounded border-outline text-primary">
+            <span class="font-body text-body-md text-on-surface" data-design-text-token="body-md">Enable public quick-donate link in site header</span>
+          </label>
+        </section>
+
+        <!-- Social Links -->
+        <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-md">
+          <div class="flex items-center justify-between gap-sm pb-sm border-b border-outline-variant">
+            <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Social Links</h2>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+            <div class="flex flex-col gap-xs">
+              <label for="social-facebook" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Facebook URL</label>
+              <input id="social-facebook" type="url" value="https://facebook.com/example-giveaid" class="w-full min-h-[44px] px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="social-instagram" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Instagram URL</label>
+              <input id="social-instagram" type="url" value="https://instagram.com/example-giveaid" class="w-full min-h-[44px] px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="social-x" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">X (Twitter) URL</label>
+              <input id="social-x" type="url" value="https://x.com/example-giveaid" class="w-full min-h-[44px] px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-xs">
+              <label for="social-youtube" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">YouTube URL</label>
+              <input id="social-youtube" type="url" value="https://youtube.com/@@example-giveaid" class="w-full min-h-[44px] px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md">
+            </div>
+          </div>
+        </section>
+
+        <div class="flex items-center justify-end gap-md">
+          <button type="button" class="inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">
+            <span>Cancel</span>
+          </button>
+          <button type="submit" class="inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+            <span>Save Settings</span>
+          </button>
+        </div>
+      </form>
+    </main>

@@ -1,0 +1,90 @@
+@{
+    ViewData["Title"] = "Admin About Pages List";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md lg:px-xl py-sm lg:py-0 min-h-[64px] lg:h-20 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">About Pages</h1>
+        <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+    </header>
+
+    <main class="p-md md:p-xl flex flex-col gap-lg">
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <div class="px-lg py-md border-b border-outline-variant flex items-center justify-between gap-md">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">About Sub-pages</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data · 7 pages</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container border-b border-outline-variant">
+              <tr>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Page Title</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Slug</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Last Updated</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">What We Do</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">/about/what-we-do</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">09 Dec 2026</td>
+                <td class="px-md py-md text-right">
+                  <a href="@Url.Action("Edit", "AboutPages", new { area = "Admin" })" class="inline-flex items-center gap-xs px-md py-xs min-h-[36px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-sm" data-design-text-token="label-sm">Edit</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Our Mission</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">/about/our-mission</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">08 Dec 2026</td>
+                <td class="px-md py-md text-right">
+                  <a href="@Url.Action("Edit", "AboutPages", new { area = "Admin" })" class="inline-flex items-center gap-xs px-md py-xs min-h-[36px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-sm" data-design-text-token="label-sm">Edit</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Our Team</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">/about/our-team</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">07 Dec 2026</td>
+                <td class="px-md py-md text-right">
+                  <a href="@Url.Action("Edit", "AboutPages", new { area = "Admin" })" class="inline-flex items-center gap-xs px-md py-xs min-h-[36px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-sm" data-design-text-token="label-sm">Edit</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Career With Us</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">/about/career-with-us</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">05 Dec 2026</td>
+                <td class="px-md py-md text-right">
+                  <a href="@Url.Action("Edit", "AboutPages", new { area = "Admin" })" class="inline-flex items-center gap-xs px-md py-xs min-h-[36px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-sm" data-design-text-token="label-sm">Edit</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Our Achievements</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">/about/our-achievements</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">04 Dec 2026</td>
+                <td class="px-md py-md text-right">
+                  <a href="@Url.Action("Edit", "AboutPages", new { area = "Admin" })" class="inline-flex items-center gap-xs px-md py-xs min-h-[36px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-sm" data-design-text-token="label-sm">Edit</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Our Supporters</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">/about/our-supporters</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">02 Dec 2026</td>
+                <td class="px-md py-md text-right">
+                  <a href="@Url.Action("Edit", "AboutPages", new { area = "Admin" })" class="inline-flex items-center gap-xs px-md py-xs min-h-[36px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-sm" data-design-text-token="label-sm">Edit</a>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Read About Us</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">/about/read-about-us</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">01 Dec 2026</td>
+                <td class="px-md py-md text-right">
+                  <a href="@Url.Action("Edit", "AboutPages", new { area = "Admin" })" class="inline-flex items-center gap-xs px-md py-xs min-h-[36px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-sm" data-design-text-token="label-sm">Edit</a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>

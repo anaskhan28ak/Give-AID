@@ -1,0 +1,112 @@
+@{
+    ViewData["Title"] = "Admin Members";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md lg:px-xl py-sm lg:py-0 min-h-[64px] lg:h-20 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Members</h1>
+        <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+    </header>
+
+    <main class="p-md md:p-xl flex flex-col gap-lg">
+      <!-- Search Bar -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-md flex flex-wrap items-center justify-between gap-md">
+        <div class="flex-1 min-w-[260px] flex items-center gap-sm">
+          <div class="relative flex-1">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search members" placeholder="Search by member name, email, or city..." class="w-full min-h-[44px] pl-10 pr-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md">
+          </div>
+          <button type="button" class="inline-flex items-center gap-sm px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+            <span>Search</span>
+          </button>
+        </div>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data · 4 members</span>
+      </section>
+
+      <!-- Members Table -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md overflow-hidden">
+        <div class="px-lg py-md border-b border-outline-variant flex items-center justify-between gap-md">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Registered Donors</h2>
+          <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container border-b border-outline-variant">
+              <tr>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Name</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Email</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">City</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Registration Date</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Total Donations</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Status</th>
+                <th class="px-md py-sm font-label text-label-sm text-on-surface-variant text-right" data-design-text-token="label-sm">Action</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Zainab Raza</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">name@@example.com</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Karachi</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">14 Nov 2026</td>
+                <td class="px-md py-md font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">PKR 45,000</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <button type="button" class="inline-flex items-center gap-xs px-md py-xs min-h-[36px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-sm" data-design-text-token="label-sm">
+                    <span>View Profile</span>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Hamza Qureshi</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">name@@example.com</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Lahore</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">02 Dec 2026</td>
+                <td class="px-md py-md font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">PKR 18,500</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <button type="button" class="inline-flex items-center gap-xs px-md py-xs min-h-[36px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-sm" data-design-text-token="label-sm">
+                    <span>View Profile</span>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Mariam Khan</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">name@@example.com</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Islamabad</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">06 Dec 2026</td>
+                <td class="px-md py-md font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">PKR 12,000</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Active</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <button type="button" class="inline-flex items-center gap-xs px-md py-xs min-h-[36px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-sm" data-design-text-token="label-sm">
+                    <span>View Profile</span>
+                  </button>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-md py-md font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Tariq Afridi</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">name@@example.com</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface" data-design-text-token="body-md">Peshawar</td>
+                <td class="px-md py-md font-body text-body-md text-on-surface tabular-nums" data-design-text-token="body-md">08 Dec 2026</td>
+                <td class="px-md py-md font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">PKR 5,000</td>
+                <td class="px-md py-md">
+                  <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Inactive</span>
+                </td>
+                <td class="px-md py-md text-right">
+                  <button type="button" class="inline-flex items-center gap-xs px-md py-xs min-h-[36px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-sm" data-design-text-token="label-sm">
+                    <span>View Profile</span>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>

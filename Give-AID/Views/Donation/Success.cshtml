@@ -1,0 +1,72 @@
+@{
+    ViewData["Title"] = "Donation Success";
+}
+
+<main class="flex-1 max-w-[760px] w-full mx-auto px-md md:px-xl py-lg md:py-2xl flex flex-col gap-xl">
+    <!-- Primary Success Receipt Card -->
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg md:p-2xl flex flex-col items-center text-center gap-lg">
+      <div class="w-16 h-16 rounded-full bg-success-container text-success flex items-center justify-center">
+        <span class="material-symbols-outlined text-[36px]" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">check_circle</span>
+      </div>
+
+      <div class="flex flex-col gap-xs items-center">
+        <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Thank you</h1>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+          Your contribution has been received. A digital receipt has been emailed to <strong class="text-on-surface">name@@example.com</strong>.
+        </p>
+      </div>
+
+      <!-- Receipt Summary Table -->
+      <div class="w-full bg-surface-container-low border border-outline-variant rounded-md p-lg flex flex-col gap-sm divide-y divide-outline-variant text-left">
+        <div class="flex justify-between gap-md pt-xs">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Amount</span>
+          <span class="font-headline text-headline-md text-primary tabular-nums" data-design-text-token="headline-md" id="receipt-amount">Rs 2,500</span>
+        </div>
+        <div class="flex justify-between gap-md pt-sm">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">NGO</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg" id="receipt-ngo">Roshan Taleem Trust</span>
+        </div>
+        <div class="flex justify-between gap-md pt-sm">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Cause</span>
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg" id="receipt-cause">Zakat · Education</span>
+        </div>
+        <div class="flex justify-between gap-md pt-sm">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Transaction Reference</span>
+          <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">SAMPLE-GA-0000</span>
+        </div>
+        <div class="flex justify-between gap-md pt-sm">
+          <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Date</span>
+          <span class="font-label text-label-lg text-on-surface tabular-nums" data-design-text-token="label-lg">09 Dec 2026</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="w-full flex flex-wrap items-center justify-center gap-md pt-sm">
+        <button id="download-receipt-btn" type="button" class="inline-flex items-center justify-center gap-sm px-md md:px-xl py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">download</span>
+          <span>Download / Print Receipt</span>
+        </button>
+        <a href="@Url.Action("Donate", "Donation", new { area = "" })" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[48px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">
+          <span>Donate Again</span>
+        </a>
+        <a href="@Url.Action("Dashboard", "Account", new { area = "" })" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[48px] rounded border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg">
+          <span>Go to Dashboard</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Secondary Invite a Friend Card -->
+    <section class="bg-surface-container border border-outline-variant rounded-md p-md md:p-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+      <div class="flex flex-col gap-xs">
+        <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Invite a friend</h2>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Help verified Pakistani NGOs reach more donors by inviting a friend to Give-AID.
+        </p>
+      </div>
+      <a href="@Url.Action("Invite", "Account", new { area = "" })" class="inline-flex items-center justify-center gap-sm px-lg py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+        <span>Send an Invite</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+  </main>

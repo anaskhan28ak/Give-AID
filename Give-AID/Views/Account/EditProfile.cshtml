@@ -1,0 +1,112 @@
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<main class="flex-1 max-w-[960px] w-full mx-auto px-md md:px-xl py-lg md:py-2xl flex flex-col gap-xl">
+    <!-- Page Header & Success Toast State -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-md">
+      <div>
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Edit Profile</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Manage your personal, professional, and security details.</p>
+      </div>
+      <div role="status" class="bg-success-container text-on-success-container border border-success rounded-md px-md py-sm flex items-center gap-sm shrink-0">
+        <span class="material-symbols-outlined text-[18px] text-success shrink-0" aria-hidden="true">check_circle</span>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Changes saved (Sample toast)</span>
+      </div>
+    </div>
+
+    <form data-demo-form data-demo-message="Profile updated successfully (demo preview)." class="flex flex-col gap-xl">
+      <!-- Section 1: Personal -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Personal Details</h2>
+          <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Full Name</span>
+            <input type="text" value="Ayesha Tariq" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Email Address (Read-only)</span>
+            <input type="email" value="name@@example.com" readonly class="w-full rounded border border-outline-variant bg-surface-container px-md py-sm min-h-[44px] text-body-md text-on-surface-variant cursor-not-allowed">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Phone Number</span>
+            <input type="tel" value="+92 XX XXXX XXXX" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface tabular-nums">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">City</span>
+            <select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+              <option selected>Karachi</option>
+              <option>Lahore</option>
+              <option>Islamabad</option>
+              <option>Peshawar</option>
+              <option>Quetta</option>
+            </select>
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 2: Professional -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-lg">
+        <div class="flex items-center justify-between gap-sm border-b border-outline-variant pb-sm">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Professional Details</h2>
+          <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Occupation</span>
+            <input type="text" value="Lecturer" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Organization</span>
+            <input type="text" value="National Institute of Design (Sample)" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Address</span>
+            <input type="text" value="Block 4, Clifton (Sample)" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          </label>
+
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Country</span>
+            <input type="text" value="Pakistan" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          </label>
+        </div>
+      </section>
+
+      <!-- Section 3: Change Password -->
+      <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col gap-lg">
+        <div class="border-b border-outline-variant pb-sm">
+          <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Change Password</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Current Password</span>
+            <input type="password" placeholder="Enter current password" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">New Password</span>
+            <input type="password" placeholder="Minimum 8 characters" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Confirm New Password</span>
+            <input type="password" placeholder="Re-enter new password" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-md py-sm min-h-[44px] text-body-md text-on-surface">
+          </label>
+        </div>
+      </section>
+
+      <div class="flex items-center justify-end gap-md">
+        <button type="button" class="px-lg py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">Cancel</button>
+        <button type="submit" class="px-md md:px-xl py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">Save Changes</button>
+      </div>
+    </form>
+  </main>

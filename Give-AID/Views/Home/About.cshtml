@@ -1,0 +1,75 @@
+@{
+    ViewData["Title"] = "About Us";
+}
+
+<main class="flex-1 max-w-[1280px] w-full mx-auto px-md md:px-xl py-lg md:py-2xl flex flex-col gap-2xl">
+    <!-- Hero Section -->
+    <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg md:p-2xl flex flex-col gap-md">
+      <div class="flex items-center justify-between gap-md">
+        <span class="px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">About Give-AID</span>
+        <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Sample data</span>
+      </div>
+      <h1 class="font-headline text-headline-lg text-on-surface max-w-prose" data-design-text-token="headline-lg">
+        Connecting Pakistani donors with audited welfare NGOs in one trusted place.
+      </h1>
+      <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+        Give-AID is a donation platform that connects donors with verified welfare NGOs across Pakistan, making Zakat, Sadqah, and cause-based giving transparent and simple.
+      </p>
+    </section>
+
+    <!-- 7 Sub-Page Tabs -->
+    <nav aria-label="About sections" class="flex flex-wrap items-center gap-sm border-b border-outline-variant pb-md">
+      <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=what-we-do" class="px-md py-sm min-h-[44px] inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg" data-design-text-token="label-lg">What We Do</a>
+      <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=our-mission" class="px-md py-sm min-h-[44px] inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg" data-design-text-token="label-lg">Our Mission</a>
+      <a href="@Url.Action("About", "Home", new { area = "" })" aria-current="page" class="px-md py-sm min-h-[44px] inline-flex items-center rounded bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg">Our Team</a>
+      <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=career" class="px-md py-sm min-h-[44px] inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg" data-design-text-token="label-lg">Career With Us</a>
+      <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=achievements" class="px-md py-sm min-h-[44px] inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg" data-design-text-token="label-lg">Our Achievements</a>
+      <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=supporters" class="px-md py-sm min-h-[44px] inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg" data-design-text-token="label-lg">Our Supporters</a>
+      <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=read-about-us" class="px-md py-sm min-h-[44px] inline-flex items-center rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg" data-design-text-token="label-lg">Read About Us</a>
+    </nav>
+
+    <!-- Team Grid -->
+    <section class="flex flex-col gap-lg">
+      <div class="flex items-center justify-between gap-sm">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Our Team</h2>
+        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col items-center text-center gap-sm">
+          <div class="w-20 h-20 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-primary font-headline text-headline-md">ZN</div>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Zainab Nasir</h3>
+          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Platform Lead (Sample)</p>
+        </article>
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col items-center text-center gap-sm">
+          <div class="w-20 h-20 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-primary font-headline text-headline-md">HR</div>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Hamza Raza</h3>
+          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">NGO Verification (Sample)</p>
+        </article>
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col items-center text-center gap-sm">
+          <div class="w-20 h-20 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-primary font-headline text-headline-md">SM</div>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sana Malik</h3>
+          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Donor Support (Sample)</p>
+        </article>
+        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col items-center text-center gap-sm">
+          <div class="w-20 h-20 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-primary font-headline text-headline-md">BA</div>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Bilal Ahmed</h3>
+          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Outreach Coordinator (Sample)</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Read About Us CTA -->
+    <section class="bg-surface-container border border-outline-variant rounded-md p-md md:p-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
+      <div class="flex flex-col gap-xs max-w-prose">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Read About Us</h2>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+          Explore press coverage, annual transparency summaries, and community stories from our partner NGOs.
+        </p>
+      </div>
+      <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=read-about-us" class="inline-flex items-center justify-center gap-sm px-md md:px-xl py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+        <span>Read About Us</span>
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+      </a>
+    </section>
+  </main>

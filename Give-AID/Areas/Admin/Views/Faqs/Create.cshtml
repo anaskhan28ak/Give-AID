@@ -1,0 +1,58 @@
+@{
+    ViewData["Title"] = "Admin Help FAQ Form";
+}
+
+<header class="bg-surface-container-lowest border-b border-outline-variant px-md lg:px-xl py-sm lg:py-0 min-h-[64px] lg:h-20 flex flex-wrap items-center justify-between gap-md">
+      <div class="flex items-center gap-md">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Add / Edit FAQ</h1>
+        <span class="px-md py-xs rounded-full bg-surface-container border border-outline-variant font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+      </div>
+      <a href="@Url.Action("Index", "Faqs", new { area = "Admin" })" class="inline-flex items-center gap-sm px-md py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Back to FAQs</span>
+      </a>
+    </header>
+
+    <main class="p-md md:p-xl flex flex-col gap-lg max-w-3xl">
+      <form data-demo-form data-demo-message="FAQ saved (demo preview)." class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-lg">
+        <!-- Question with validation error -->
+        <div class="flex flex-col gap-xs">
+          <label for="faq-question" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Question</label>
+          <input id="faq-question" type="text" placeholder="Enter the FAQ question" aria-invalid="true" aria-describedby="faq-question-error" class="w-full min-h-[44px] px-md py-sm rounded border-2 border-error bg-surface-container-lowest text-on-surface font-body text-body-md">
+          <p id="faq-question-error" class="font-label text-label-sm text-error flex items-center gap-xs" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+            <span>Please enter a question before saving.</span>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+          <div class="flex flex-col gap-xs">
+            <label for="faq-category" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Category</label>
+            <select id="faq-category" class="w-full min-h-[44px] px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md">
+              <option>Donations</option>
+              <option>Payments</option>
+              <option>NGOs</option>
+              <option>Account</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-xs">
+            <label for="faq-order" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Display Order</label>
+            <input id="faq-order" type="number" value="5" class="w-full min-h-[44px] px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md tabular-nums">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <label for="faq-answer" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Answer (Sample data)</label>
+          <textarea id="faq-answer" rows="5" placeholder="Write a clear answer for donors..." class="w-full px-md py-sm rounded border border-outline bg-surface-container-lowest text-on-surface font-body text-body-md"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-md pt-sm border-t border-outline-variant">
+          <button type="button" class="inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded bg-accent text-on-accent hover:opacity-90 font-label text-label-lg" data-design-text-token="label-lg">
+            <span>Cancel</span>
+          </button>
+          <button type="submit" class="inline-flex items-center justify-center px-lg py-sm min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">
+            <span>Save FAQ</span>
+          </button>
+        </div>
+      </form>
+    </main>
