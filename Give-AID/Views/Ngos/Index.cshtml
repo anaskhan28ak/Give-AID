@@ -1,4 +1,6 @@
+@model List<Give_AID.Models.Ngo>
 @{
+    var inv = System.Globalization.CultureInfo.InvariantCulture;
     ViewData["Title"] = "Verified NGOs & Causes";
 }
 
@@ -19,7 +21,7 @@
 
     <!-- Filter Chips -->
     <div class="flex flex-wrap items-center gap-sm">
-      <button type="button" aria-pressed="true" class="px-md py-sm rounded-full bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="all">All NGOs (18)</button>
+      <button type="button" aria-pressed="true" class="px-md py-sm rounded-full bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="all">All NGOs (@Model.Count)</button>
       <button type="button" aria-pressed="false" class="px-md py-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="education">Education</button>
       <button type="button" aria-pressed="false" class="px-md py-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="food">Food</button>
       <button type="button" aria-pressed="false" class="px-md py-sm rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface hover:bg-surface-container-low font-label text-label-lg" data-design-text-token="label-lg" data-filter-btn="health">Health</button>
@@ -29,148 +31,52 @@
 
     <!-- NGO Grid -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-lg items-stretch">
-      <!-- NGO 1 -->
-      <article data-filter-item data-filter-tags="education zakat eligible" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col justify-between gap-lg">
+      @foreach (var ngo in Model)
+      {
+          var causeNames = ngo.Causes.Select(c => c.Name).ToList();
+          var tags = string.Join(" ", causeNames.Where(n => n != "Zakat" && n != "Sadqah").Select(n => n.ToLower()));
+          if (causeNames.Contains("Zakat")) { tags += " zakat eligible"; }
+          var mainCause = causeNames.FirstOrDefault(n => n != "Zakat" && n != "Sadqah") ?? causeNames.FirstOrDefault() ?? "Zakat";
+          var goal = ngo.Campaigns.Sum(c => c.GoalAmount);
+          var raised = ngo.Campaigns.Sum(c => c.RaisedAmount);
+          var pct = goal > 0 ? (int)(raised * 100 / goal) : 0;
+      <article data-filter-item data-filter-tags="@tags" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col justify-between gap-lg">
         <div class="flex flex-col gap-md">
           <div class="flex items-start justify-between gap-md">
             <div>
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Roshan Taleem Trust</h2>
-              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SECP Reg: SAMPLE-48291 · Karachi &amp; Tharparkar</p>
+              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">@ngo.Name</h2>
+              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">@ngo.RegistrationBody Reg: @ngo.RegistrationNumber · @ngo.OperatingCities</p>
             </div>
+            @if (ngo.IsVerified)
+            {
             <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">
               <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
               <span>Verified</span>
             </span>
+            }
           </div>
           <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-            Operating 34 solar-powered primary schools and girls&#39; literacy centers across rural Sindh.
+            @ngo.Description
           </p>
         </div>
 
         <div class="flex flex-col gap-sm pt-md border-t border-outline-variant">
           <div class="flex justify-between tabular-nums">
-            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Rs 640,000 raised</span>
-            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Goal: Rs 1,000,000</span>
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Rs @raised.ToString("N0", inv) raised</span>
+            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Goal: Rs @goal.ToString("N0", inv)</span>
           </div>
           <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
-            <div class="h-full bg-primary rounded-full" style="width: 64%;"></div>
+            <div class="h-full bg-primary rounded-full" style="width: @(pct)%;"></div>
           </div>
           <div class="flex items-center justify-between pt-xs">
             <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=achievements" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
               <span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
               <span>2025 Audit Report</span>
             </a>
-            <a href="@Url.Action("Donate", "Donation", new { area = "" })?cause=Education&ngo=Roshan+Taleem+Trust" class="inline-flex items-center justify-center px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">Donate</a>
+            <a href="@Url.Action("Donate", "Donation", new { area = "", cause = mainCause, ngo = ngo.Name })" class="inline-flex items-center justify-center px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">Donate</a>
           </div>
         </div>
       </article>
-
-      <!-- NGO 2 -->
-      <article data-filter-item data-filter-tags="health" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col justify-between gap-lg">
-        <div class="flex flex-col gap-md">
-          <div class="flex items-start justify-between gap-md">
-            <div>
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Sehat-e-Aam Network</h2>
-              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SECP Reg: SAMPLE-51903 · Peshawar &amp; Swat</p>
-            </div>
-            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">
-              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
-              <span>Verified</span>
-            </span>
-          </div>
-          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-            Delivering free maternal care, pediatric vaccinations, and mobile diagnostic labs in northern districts.
-          </p>
-        </div>
-
-        <div class="flex flex-col gap-sm pt-md border-t border-outline-variant">
-          <div class="flex justify-between tabular-nums">
-            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Rs 820,000 raised</span>
-            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Goal: Rs 1,200,000</span>
-          </div>
-          <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
-            <div class="h-full bg-primary rounded-full" style="width: 68%;"></div>
-          </div>
-          <div class="flex items-center justify-between pt-xs">
-            <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=achievements" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
-              <span>2025 Audit Report</span>
-            </a>
-            <a href="@Url.Action("Donate", "Donation", new { area = "" })?cause=Health&ngo=Sehat-e-Aam+Network" class="inline-flex items-center justify-center px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">Donate</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- NGO 3 -->
-      <article data-filter-item data-filter-tags="food zakat eligible" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col justify-between gap-lg">
-        <div class="flex flex-col gap-md">
-          <div class="flex items-start justify-between gap-md">
-            <div>
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Dastarkhwan Welfare Society</h2>
-              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SWD Reg: SAMPLE-7714 · Lahore &amp; Multan</p>
-            </div>
-            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">
-              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
-              <span>Verified</span>
-            </span>
-          </div>
-          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-            Daily community kitchens and monthly ration packs serving families across Punjab (Sample data).
-          </p>
-        </div>
-
-        <div class="flex flex-col gap-sm pt-md border-t border-outline-variant">
-          <div class="flex justify-between tabular-nums">
-            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Rs 450,000 raised</span>
-            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Goal: Rs 500,000</span>
-          </div>
-          <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
-            <div class="h-full bg-primary rounded-full" style="width: 90%;"></div>
-          </div>
-          <div class="flex items-center justify-between pt-xs">
-            <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=achievements" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
-              <span>2025 Audit Report</span>
-            </a>
-            <a href="@Url.Action("Donate", "Donation", new { area = "" })?cause=Food&ngo=Dastarkhwan+Welfare+Society" class="inline-flex items-center justify-center px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">Donate</a>
-          </div>
-        </div>
-      </article>
-
-      <!-- NGO 4 -->
-      <article data-filter-item data-filter-tags="shelter" class="bg-surface-container-lowest border border-outline-variant rounded-md p-md md:p-xl flex flex-col justify-between gap-lg">
-        <div class="flex flex-col gap-md">
-          <div class="flex items-start justify-between gap-md">
-            <div>
-              <h2 class="font-title text-title-lg text-on-surface" data-design-text-token="title-lg">Umeed-e-Sahar Foundation</h2>
-              <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">PCP Cert: SAMPLE-2049 · Islamabad &amp; Balochistan</p>
-            </div>
-            <span class="inline-flex items-center gap-xs px-sm py-xs rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">
-              <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
-              <span>Verified</span>
-            </span>
-          </div>
-          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-            Constructing flood-resilient brick shelters and clean water hand-pumps in displaced rural communities.
-          </p>
-        </div>
-
-        <div class="flex flex-col gap-sm pt-md border-t border-outline-variant">
-          <div class="flex justify-between tabular-nums">
-            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Rs 1,150,000 raised</span>
-            <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Goal: Rs 2,000,000</span>
-          </div>
-          <div class="w-full h-2.5 bg-surface-container-high rounded-full overflow-hidden">
-            <div class="h-full bg-primary rounded-full" style="width: 58%;"></div>
-          </div>
-          <div class="flex items-center justify-between pt-xs">
-            <a href="@Url.Action("AboutDetail", "Home", new { area = "" })?section=achievements" class="inline-flex items-center gap-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
-              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">description</span>
-              <span>2025 Audit Report</span>
-            </a>
-            <a href="@Url.Action("Donate", "Donation", new { area = "" })?cause=Shelter&ngo=Umeed-e-Sahar+Foundation" class="inline-flex items-center justify-center px-lg py-sm rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg" data-design-text-token="label-lg">Donate</a>
-          </div>
-        </div>
-      </article>
+      }
     </section>
   </main>
