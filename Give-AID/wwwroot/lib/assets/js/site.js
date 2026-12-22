@@ -646,11 +646,13 @@
     var p1El = document.getElementById('about-section-p1');
     var p2El = document.getElementById('about-section-p2');
 
-    if (crumbEl) crumbEl.textContent = data.crumb;
-    titleEl.textContent = data.title;
-    if (subEl) subEl.textContent = data.subtitle;
-    if (p1El) p1El.textContent = data.p1;
-    if (p2El) p2El.textContent = data.p2;
+      if (!titleEl.hasAttribute('data-server')) {
+          if (crumbEl) crumbEl.textContent = data.crumb;
+          titleEl.textContent = data.title;
+          if (subEl) subEl.textContent = data.subtitle;
+          if (p1El) p1El.textContent = data.p1;
+          if (p2El) p2El.textContent = data.p2;
+      }
 
     qsa('[data-about-tab]').forEach(function (link) {
       var tabKey = link.getAttribute('data-about-tab');

@@ -1,80 +1,62 @@
+@model List<Give_AID.Models.Faq>
 @{
     ViewData["Title"] = "Help & FAQ";
 }
 
 <main id="faq-root" class="flex-1 max-w-[960px] w-full mx-auto px-md md:px-xl py-lg md:py-2xl flex flex-col gap-xl">
     <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
-      <div>
-        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Help &amp; Frequently Asked Questions</h1>
-        <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">Find quick answers about NGO verification, Zakat eligibility, and payment methods.</p>
-      </div>
-      <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm shrink-0 w-fit" data-design-text-token="label-sm">Sample data</span>
+        <div>
+            <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Help &amp; Frequently Asked Questions</h1>
+            <p class="font-body text-body-lg text-on-surface-variant" data-design-text-token="body-lg">Find quick answers about NGO verification, Zakat eligibility, and payment methods.</p>
+        </div>
+        <span class="px-sm py-xs rounded-full bg-surface-container text-on-surface-variant font-label text-label-sm shrink-0 w-fit" data-design-text-token="label-sm">Sample data</span>
     </div>
 
     <!-- Search Bar -->
     <div class="relative">
-      <span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
-      <input type="search" id="faq-search" placeholder="Search questions (e.g. Zakat, JazzCash, receipt)..." class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-md py-sm min-h-[48px] text-body-md text-on-surface">
+        <span class="material-symbols-outlined text-on-surface-variant text-[20px] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+        <input type="search" id="faq-search" placeholder="Search questions (e.g. Zakat, JazzCash, receipt)..." class="w-full rounded border border-outline-variant bg-surface-container-lowest pl-10 pr-md py-sm min-h-[48px] text-body-md text-on-surface">
     </div>
 
     <!-- Category Tabs -->
     <div class="flex flex-wrap gap-sm" role="tablist" aria-label="FAQ categories">
-      <button type="button" role="tab" aria-selected="true" class="px-md py-sm min-h-[44px] rounded-full bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg" data-faq-cat="all">All</button>
-      <button type="button" role="tab" aria-selected="false" class="px-md py-sm min-h-[44px] rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg" data-design-text-token="label-lg" data-faq-cat="donations">Donations &amp; Zakat</button>
-      <button type="button" role="tab" aria-selected="false" class="px-md py-sm min-h-[44px] rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg" data-design-text-token="label-lg" data-faq-cat="verification">NGO Verification</button>
-      <button type="button" role="tab" aria-selected="false" class="px-md py-sm min-h-[44px] rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg" data-design-text-token="label-lg" data-faq-cat="payments">Payments</button>
+        <button type="button" role="tab" aria-selected="true" class="px-md py-sm min-h-[44px] rounded-full bg-primary text-on-primary font-label text-label-lg" data-design-text-token="label-lg" data-faq-cat="all">All</button>
+        <button type="button" role="tab" aria-selected="false" class="px-md py-sm min-h-[44px] rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg" data-design-text-token="label-lg" data-faq-cat="donations">Donations &amp; Zakat</button>
+        <button type="button" role="tab" aria-selected="false" class="px-md py-sm min-h-[44px] rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg" data-design-text-token="label-lg" data-faq-cat="verification">NGO Verification</button>
+        <button type="button" role="tab" aria-selected="false" class="px-md py-sm min-h-[44px] rounded-full border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-lg" data-design-text-token="label-lg" data-faq-cat="payments">Payments</button>
     </div>
 
     <!-- Accordion Questions (1st Expanded) -->
     <section class="flex flex-col gap-md">
-      <!-- Expanded -->
-      <article data-faq-item data-faq-category="verification" class="bg-surface-container-lowest border border-primary rounded-md p-lg flex flex-col gap-sm">
-        <button type="button" aria-expanded="true" class="w-full flex items-center justify-between gap-md text-left min-h-[44px]">
-          <span class="font-title text-title-md text-primary" data-design-text-token="title-md">How does Give-AID verify partner NGOs?</span>
-          <span class="material-symbols-outlined text-primary text-[22px] shrink-0" aria-hidden="true">expand_less</span>
-        </button>
-        <p data-faq-answer class="font-body text-body-md text-on-surface-variant pt-xs border-t border-outline-variant" data-design-text-token="body-md">
-          Every partner NGO submits its SECP or Social Welfare Department registration number (shown as SECP Reg: SAMPLE on our demo) and annual audited financial statements before appearing on the platform.
-        </p>
-      </article>
-
-      <!-- Collapsed -->
-      <article data-faq-item data-faq-category="payments" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
-        <button type="button" aria-expanded="false" class="w-full flex items-center justify-between gap-md text-left min-h-[44px]">
-          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Which payment methods are supported in Pakistan?</span>
-          <span class="material-symbols-outlined text-on-surface-variant text-[22px] shrink-0" aria-hidden="true">expand_more</span>
-        </button>
-        <p data-faq-answer class="hidden font-body text-body-md text-on-surface-variant pt-xs border-t border-outline-variant" data-design-text-token="body-md">Give-AID supports Visa/Mastercard debit and credit cards, JazzCash, Easypaisa mobile wallets, and direct IBAN bank transfers in PKR.</p>
-      </article>
-
-      <article data-faq-item data-faq-category="donations" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
-        <button type="button" aria-expanded="false" class="w-full flex items-center justify-between gap-md text-left min-h-[44px]">
-          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Can I donate Zakat or Sadqah anonymously?</span>
-          <span class="material-symbols-outlined text-on-surface-variant text-[22px] shrink-0" aria-hidden="true">expand_more</span>
-        </button>
-        <p data-faq-answer class="hidden font-body text-body-md text-on-surface-variant pt-xs border-t border-outline-variant" data-design-text-token="body-md">Yes. During Step 1 or Step 2 of the donation flow you can tick "Anonymous donation" so your name is hidden from public donor lists while you still receive your official receipt.</p>
-      </article>
-
-      <article data-faq-item data-faq-category="payments" class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col gap-sm">
-        <button type="button" aria-expanded="false" class="w-full flex items-center justify-between gap-md text-left min-h-[44px]">
-          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Where can I download my donation receipt?</span>
-          <span class="material-symbols-outlined text-on-surface-variant text-[22px] shrink-0" aria-hidden="true">expand_more</span>
-        </button>
-        <p data-faq-answer class="hidden font-body text-body-md text-on-surface-variant pt-xs border-t border-outline-variant" data-design-text-token="body-md">Your digital receipt is available immediately on the Donation Success page and can be printed or saved as PDF from your Donor Dashboard.</p>
-      </article>
+        <!-- Expanded -->
+        @for (int i = 0; i < Model.Count; i++)
+        {
+            var f = Model[i];
+            var slug = f.Category == "NGO Verification" ? "verification" : f.Category == "Payments" ? "payments" : "donations";
+            var open = i == 0;
+            <article data-faq-item data-faq-category="@slug" class="bg-surface-container-lowest border @(open ? "border-primary" : "border-outline-variant") rounded-md p-lg flex flex-col gap-sm">
+                <button type="button" aria-expanded="@(open ? "true" : "false")" class="w-full flex items-center justify-between gap-md text-left min-h-[44px]">
+                    <span class="font-title text-title-md @(open ? "text-primary" : "text-on-surface")" data-design-text-token="title-md">@f.Question</span>
+                    <span class="material-symbols-outlined @(open ? "text-primary" : "text-on-surface-variant") text-[22px] shrink-0" aria-hidden="true">@(open ? "expand_less" : "expand_more")</span>
+                </button>
+                <p data-faq-answer class="@(open ? "" : "hidden ")font-body text-body-md text-on-surface-variant pt-xs border-t border-outline-variant" data-design-text-token="body-md">
+                    @f.Answer
+                </p>
+            </article>
+        }
     </section>
 
     <!-- Still need help? Contact us -->
     <section class="bg-surface-container border border-outline-variant rounded-md p-md md:p-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-lg">
-      <div class="flex flex-col gap-xs">
-        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Still need help? Contact us</h2>
-        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
-          Our donor support team responds to queries within 24 hours.
-        </p>
-      </div>
-      <a href="@Url.Action("Contact", "Home", new { area = "" })" class="inline-flex items-center justify-center gap-sm px-md md:px-xl py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0" data-design-text-token="label-lg">
-        <span>Contact Us</span>
-        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-      </a>
+        <div class="flex flex-col gap-xs">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Still need help? Contact us</h2>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                Our donor support team responds to queries within 24 hours.
+            </p>
+        </div>
+        <a href="@Url.Action("Contact", "Home", new { area = "" })" class="inline-flex items-center justify-center gap-sm px-md md:px-xl py-sm min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg shrink-0" data-design-text-token="label-lg">
+            <span>Contact Us</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+        </a>
     </section>
-  </main>
+</main>

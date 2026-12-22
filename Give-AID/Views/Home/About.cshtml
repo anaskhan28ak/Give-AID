@@ -1,3 +1,4 @@
+@model List<Give_AID.Models.TeamMember>
 @{
     ViewData["Title"] = "About Us";
 }
@@ -32,30 +33,20 @@
     <section class="flex flex-col gap-lg">
       <div class="flex items-center justify-between gap-sm">
         <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Our Team</h2>
-        <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Sample data</span>
+        
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
-        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col items-center text-center gap-sm">
-          <div class="w-20 h-20 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-primary font-headline text-headline-md">ZN</div>
-          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Zainab Nasir</h3>
-          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Platform Lead (Sample)</p>
+        @foreach (var t in Model)
+        {
+          var parts = t.FullName.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+          var initials = string.Concat(parts.Take(2).Select(x => char.ToUpper(x[0])));
+          <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col items-center text-center gap-sm">
+          <div class="w-20 h-20 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-primary font-headline text-headline-md">@initials</div>
+          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">@t.FullName</h3>
+          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">@t.RoleTitle</p>
         </article>
-        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col items-center text-center gap-sm">
-          <div class="w-20 h-20 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-primary font-headline text-headline-md">HR</div>
-          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Hamza Raza</h3>
-          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">NGO Verification (Sample)</p>
-        </article>
-        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col items-center text-center gap-sm">
-          <div class="w-20 h-20 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-primary font-headline text-headline-md">SM</div>
-          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Sana Malik</h3>
-          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Donor Support (Sample)</p>
-        </article>
-        <article class="bg-surface-container-lowest border border-outline-variant rounded-md p-lg flex flex-col items-center text-center gap-sm">
-          <div class="w-20 h-20 rounded-full bg-surface-container border border-outline-variant flex items-center justify-center text-primary font-headline text-headline-md">BA</div>
-          <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Bilal Ahmed</h3>
-          <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Outreach Coordinator (Sample)</p>
-        </article>
+        }
       </div>
     </section>
 
